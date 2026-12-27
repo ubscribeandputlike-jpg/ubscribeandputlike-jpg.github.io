@@ -8,14 +8,14 @@ import { wishesQueryKey } from '../hooks/useWishes';
 import { getErrorMessage } from '../lib/errors';
 import { pluralize } from '../lib/utils';
 import { CategoryFormModal } from '../components/CategoryFormModal';
-import { WishCard } from '../components/WishCard';
+import { WishCompactRow } from '../components/WishCompactRow';
 import { Button } from '../components/ui/Button';
 import { CategoryIcon } from '../components/ui/CategoryIcon';
 import { EmptyState } from '../components/ui/EmptyState';
 import { ErrorState } from '../components/ui/ErrorState';
 import { PageHeader } from '../components/ui/PageHeader';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
-import { WishCardSkeleton } from '../components/ui/Skeleton';
+import { WishRowSkeleton } from '../components/ui/Skeleton';
 
 type Scope = 'shared' | 'personal';
 
@@ -134,9 +134,10 @@ export function CategoryPage() {
       />
 
       {wishesQuery.isLoading ? (
-        <div className="space-y-3.5">
-          <WishCardSkeleton />
-          <WishCardSkeleton />
+        <div className="space-y-2">
+          <WishRowSkeleton />
+          <WishRowSkeleton />
+          <WishRowSkeleton />
         </div>
       ) : wishesQuery.isError ? (
         <ErrorState
@@ -179,9 +180,9 @@ export function CategoryPage() {
           />
         )
       ) : (
-        <div className="space-y-3.5">
+        <div className="space-y-2">
           {current.map((wish) => (
-            <WishCard key={wish.id} wish={wish} showVisibility={scope === 'personal'} />
+            <WishCompactRow key={wish.id} wish={wish} />
           ))}
         </div>
       )}

@@ -8,21 +8,24 @@ import {
   Search,
   SearchX,
   SlidersHorizontal,
+  Sparkles,
+  UserRound,
   Users,
   X,
 } from 'lucide-react';
-import type { WishPriority, WishStatus } from '../types';
+import type { Profile, Wish, WishPriority, WishStatus } from '../types';
 import { PRIORITY_OPTIONS, STATUS_OPTIONS, STATUS_META } from '../lib/constants';
 import { getErrorMessage } from '../lib/errors';
 import { cn, pluralize } from '../lib/utils';
 import { useAppData, useAppShell } from '../hooks/useAppData';
-import { WishCard } from '../components/WishCard';
+import { WishCompactRow } from '../components/WishCompactRow';
+import { Avatar } from '../components/ui/Avatar';
 import { Button } from '../components/ui/Button';
 import { EmptyState } from '../components/ui/EmptyState';
 import { ErrorState } from '../components/ui/ErrorState';
 import { PageHeader } from '../components/ui/PageHeader';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
-import { WishCardSkeleton } from '../components/ui/Skeleton';
+import { Skeleton, WishRowSkeleton } from '../components/ui/Skeleton';
 
 type Scope = 'shared' | 'mine';
 type StatusFilter = WishStatus | 'all';
@@ -33,8 +36,55 @@ const SCOPE_OPTIONS: Array<{ value: Scope; label: string; icon: typeof Users }> 
   { value: 'mine', label: 'Мои желания', icon: Lock },
 ];
 
+function AuthorSection({
+  title,
+  profile,
+  wishes,
+  emptyHint,
+}: {
+  title: string;
+  profile: Profile | null | undefined;
+  wishes: Wish[];
+  emptyHint: string;
+}) {
+  return (
+    <section>
+      <div className="mb-2.5 flex items-center justify-between gap-2 px-0.5">
+        <div className="flex min-w-0 items-center gap-2.5">
+          {profile ? (
+            <Avatar emoji={profile.avatar_emoji} color={profile.avatar_color} size="sm" />
+          ) : (
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-pink-100/70">
+              <UserRound className="size-4" aria-hidden />
+            </span>
+          )}
+          <h2 className="truncate text-[15px] font-bold tracking-[-0.015em] text-white">{title}</h2>
+          <span className="shrink-0 rounded-full border border-white/[0.08] bg-white/[0.05] px-2 py-0.5 text-[10px] font-bold leading-none tabular-nums text-pink-100/75">
+            {wishes.length}
+          </span>
+        </div>
+      </div>
+
+      {wishes.length > 0 ? (
+        <div className="space-y-2">
+          {wishes.map((wish) => (
+            <WishCompactRow key={wish.id} wish={wish} />
+          ))}
+        </div>
+      ) : (
+        <div className="flex items-center gap-2.5 rounded-[1.35rem] border border-dashed border-white/10 bg-white/[0.018] px-3.5 py-3 text-xs leading-snug text-white/45">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-[0.75rem] border border-white/10 bg-white/[0.04] text-pink-100/60">
+            <Sparkles className="size-3.5" aria-hidden />
+          </span>
+          <span>{emptyHint}</span>
+        </div>
+      )}
+    </section>
+  );
+}
+
 export function WishesPage() {
-  const { categories, sharedWishes, wishesQuery } = useAppData();
+  const { user, profile, partner, categories, sharedWishes, wishesQuery } = useAppData();
   const { openCreateWish } = useAppShell();
   const navigate = useNavigate();
 
@@ -80,6 +130,20 @@ export function WishesPage() {
       return true;
     });
   }, [sharedWishes, search, status, categoryId, priority]);
+
+  const mineWishes = useMemo(
+    () => filtered.filter((wish) => wish.author_id === user?.id),
+    [filtered, user?.id],
+  );
+
+  const partnerWishes = useMemo(
+    () => filtered.filter((wish) => wish.author_id !== user?.id),
+    [filtered, user?.id],
+  );
+
+  const partnerName = partner?.profile?.display_name ?? 'Партнёр';
+  const showMineSection = mineWishes.length > 0 || !filtersActive;
+  const showPartnerSection = Boolean(partner) && (partnerWishes.length > 0 || !filtersActive);
 
   const resetFilters = () => {
     setSearch('');
@@ -284,12 +348,22 @@ export function WishesPage() {
         ) : null}
       </div>
 
-      <div className="mt-4">
+      <div className="mt-5">
         {wishesQuery.isLoading ? (
-          <div className="space-y-3.5">
-            <WishCardSkeleton />
-            <WishCardSkeleton />
-            <WishCardSkeleton />
+          <div className="space-y-5">
+            {[0, 1].map((section) => (
+              <div key={section}>
+                <div className="mb-2.5 flex items-center gap-2.5 px-0.5">
+                  <Skeleton className="size-8 rounded-xl" />
+                  <Skeleton className="h-4 w-24 rounded-full" />
+                  <Skeleton className="h-4 w-7 rounded-full" />
+                </div>
+                <div className="space-y-2">
+                  <WishRowSkeleton />
+                  <WishRowSkeleton />
+                </div>
+              </div>
+            ))}
           </div>
         ) : wishesQuery.isError ? (
           <ErrorState
@@ -325,10 +399,24 @@ export function WishesPage() {
             }
           />
         ) : (
-          <div className="space-y-3.5">
-            {filtered.map((wish) => (
-              <WishCard key={wish.id} wish={wish} />
-            ))}
+          <div className="space-y-5">
+            {showMineSection ? (
+              <AuthorSection
+                title="Ты"
+                profile={profile}
+                wishes={mineWishes}
+                emptyHint="Ты пока не добавил(а) общие желания"
+              />
+            ) : null}
+
+            {showPartnerSection ? (
+              <AuthorSection
+                title={partnerName}
+                profile={partner?.profile}
+                wishes={partnerWishes}
+                emptyHint={`${partnerName} пока не добавил(а) общие желания`}
+              />
+            ) : null}
           </div>
         )}
       </div>

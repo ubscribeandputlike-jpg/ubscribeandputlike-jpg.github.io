@@ -9,14 +9,14 @@ import { wishesQueryKey } from '../hooks/useWishes';
 import { updateWishVisibility } from '../lib/api';
 import { getErrorMessage } from '../lib/errors';
 import { pluralize } from '../lib/utils';
-import { WishCard } from '../components/WishCard';
+import { WishCompactRow } from '../components/WishCompactRow';
 import { Button } from '../components/ui/Button';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { EmptyState } from '../components/ui/EmptyState';
 import { ErrorState } from '../components/ui/ErrorState';
 import { PageHeader } from '../components/ui/PageHeader';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
-import { WishCardSkeleton } from '../components/ui/Skeleton';
+import { WishRowSkeleton } from '../components/ui/Skeleton';
 
 type Scope = 'shared' | 'mine';
 type VisibilityFilter = 'all' | Visibility;
@@ -177,9 +177,10 @@ export function MyWishesPage() {
 
       <div className="mt-4">
         {wishesQuery.isLoading ? (
-          <div className="space-y-3.5">
-            <WishCardSkeleton />
-            <WishCardSkeleton />
+          <div className="space-y-2">
+            <WishRowSkeleton />
+            <WishRowSkeleton />
+            <WishRowSkeleton />
           </div>
         ) : wishesQuery.isError ? (
           <ErrorState
@@ -221,20 +222,21 @@ export function MyWishesPage() {
                 Показано: {filtered.length} {pluralize(filtered.length, ['желание', 'желания', 'желаний'])}
               </p>
             ) : null}
-            <div className="space-y-3.5">
+            <div className="space-y-2">
               {filtered.map((wish) => (
-                <WishCard
+                <WishCompactRow
                   key={wish.id}
                   wish={wish}
                   showVisibility
                   footerAction={
                     wish.visibility === 'personal' ? (
                       <Button
-                        variant="secondary"
+                        variant="soft"
                         size="sm"
                         fullWidth
                         onClick={() => setShareTarget(wish)}
-                        leftIcon={<Share2 className="size-4" aria-hidden />}
+                        leftIcon={<Share2 className="size-3.5" aria-hidden />}
+                        className="min-h-9 border-white/[0.08] bg-white/[0.035] text-xs hover:border-pink-300/25 hover:bg-white/[0.07]"
                       >
                         Открыть партнёру
                       </Button>
