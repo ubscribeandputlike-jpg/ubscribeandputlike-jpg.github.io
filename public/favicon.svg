@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c3aed"/>
+      <stop offset="0.48" stop-color="#c026d3"/>
+      <stop offset="1" stop-color="#f43f8e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.86" cy="0.08" r="0.62">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bottom" cx="0.1" cy="1" r="0.7">
+      <stop offset="0" stop-color="#3b0764" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3b0764" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="1.152" stdDeviation="1.408" flood-color="#4a0525" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="14.4" fill="url(#bg)"/>
+  <rect width="64" height="64" rx="14.4" fill="url(#glow)"/>
+  <rect width="64" height="64" rx="14.4" fill="url(#bottom)"/>
+  <g filter="url(#shadow)" fill="#ffffff">
+    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" transform="translate(12.8 13.12) scale(1.888)"/>
+  </g>
+  <g filter="url(#shadow)" fill="#ffe4f1">
+    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" transform="translate(41.4976 34.6432) scale(0.7929599999999999)"/>
+  </g>
+</svg>
