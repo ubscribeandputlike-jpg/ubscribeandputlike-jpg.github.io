@@ -7,6 +7,8 @@ interface ModalProps {
   open: boolean;
   onClose: () => void;
   title: string;
+  /** Короткая надпись над заголовком — задаёт контекст окна. */
+  eyebrow?: string;
   description?: string;
   children: ReactNode;
   className?: string;
@@ -28,6 +30,7 @@ export function Modal({
   open,
   onClose,
   title,
+  eyebrow,
   description,
   children,
   className,
@@ -108,7 +111,7 @@ export function Modal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[90] flex animate-fade items-end justify-center bg-[#04020a]/78 backdrop-blur-md sm:items-center sm:p-6"
+      className="fixed inset-0 z-[90] flex animate-fade items-end justify-center bg-[radial-gradient(90%_55%_at_50%_100%,rgba(124,58,237,0.2),rgba(3,1,8,0.84)_62%)] backdrop-blur-xl sm:items-center sm:p-6"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !closeDisabled) onClose();
       }}
@@ -121,17 +124,29 @@ export function Modal({
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
         className={cn(
-          'glass-strong relative flex max-h-[92dvh] w-full max-w-lg animate-sheet flex-col overflow-hidden rounded-t-[2rem] outline-none sm:animate-pop sm:rounded-[2rem]',
+          'glass-strong ring-gradient relative flex max-h-[93dvh] w-full max-w-lg animate-sheet flex-col overflow-hidden rounded-t-[2.25rem] outline-none sm:animate-pop sm:rounded-[2.25rem]',
           className,
         )}
       >
-        <div className="flex justify-center pb-1 pt-2.5 sm:hidden" aria-hidden="true">
-          <span className="h-1 w-10 rounded-full bg-white/18" />
+        <div className="flex justify-center pb-1.5 pt-3 sm:hidden" aria-hidden="true">
+          <span className="h-1 w-10 rounded-full bg-white/20" />
         </div>
 
-        <div className="flex items-start justify-between gap-3 px-5 pb-4 pt-3 sm:px-6 sm:pt-6">
+        <div className="flex items-start justify-between gap-3 px-5 pb-4 pt-2 sm:px-6 sm:pb-5 sm:pt-6">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-[1.2rem] font-bold leading-tight tracking-[-0.02em] text-white">
+            {eyebrow ? (
+              <p className="eyebrow mb-1.5 flex items-center gap-2">
+                <span
+                  className="size-1.5 shrink-0 rounded-full bg-gradient-to-r from-violet-400 to-pink-400 shadow-[0_0_10px_rgba(244,63,142,0.85)]"
+                  aria-hidden="true"
+                />
+                {eyebrow}
+              </p>
+            ) : null}
+            <h2
+              id={titleId}
+              className="font-display text-[1.55rem] font-semibold leading-[1.1] tracking-[-0.02em] text-white"
+            >
               {title}
             </h2>
             {description ? (
@@ -145,10 +160,10 @@ export function Modal({
               type="button"
               onClick={onClose}
               disabled={closeDisabled}
-              className="pressable -mr-1.5 -mt-1 flex size-11 shrink-0 items-center justify-center rounded-2xl text-white/50 transition hover:bg-white/8 hover:text-white disabled:opacity-40"
+              className="pressable -mr-1 -mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.05] text-white/55 transition hover:bg-white/10 hover:text-white disabled:opacity-40"
               aria-label="Закрыть окно"
             >
-              <X className="size-5" aria-hidden />
+              <X className="size-[18px]" aria-hidden />
             </button>
           ) : null}
         </div>

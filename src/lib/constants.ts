@@ -18,27 +18,27 @@ export const STATUS_OPTIONS: Array<{ value: WishStatus; label: string; hint: str
 export const STATUS_META: Record<WishStatus, { label: string; badge: string; dot: string }> = {
   new: {
     label: 'Новое',
-    badge: 'border-violet-400/25 bg-violet-500/15 text-violet-100',
-    dot: 'bg-violet-300',
+    badge: 'border-violet-300/30 bg-violet-500/30 text-violet-50',
+    dot: 'bg-violet-300 shadow-[0_0_8px_rgba(196,181,253,0.9)]',
   },
   discussing: {
     label: 'Обсуждается',
-    badge: 'border-amber-400/25 bg-amber-500/15 text-amber-100',
-    dot: 'bg-amber-300',
+    badge: 'border-amber-300/30 bg-amber-500/25 text-amber-50',
+    dot: 'bg-amber-300 shadow-[0_0_8px_rgba(252,211,77,0.9)]',
   },
   planned: {
     label: 'Запланировано',
-    badge: 'border-sky-400/25 bg-sky-500/15 text-sky-100',
-    dot: 'bg-sky-300',
+    badge: 'border-sky-300/30 bg-sky-500/25 text-sky-50',
+    dot: 'bg-sky-300 shadow-[0_0_8px_rgba(125,211,252,0.9)]',
   },
   done: {
     label: 'Исполнено',
-    badge: 'border-emerald-400/25 bg-emerald-500/15 text-emerald-100',
-    dot: 'bg-emerald-300',
+    badge: 'border-emerald-300/30 bg-emerald-500/25 text-emerald-50',
+    dot: 'bg-emerald-300 shadow-[0_0_8px_rgba(110,231,183,0.9)]',
   },
   postponed: {
     label: 'Отложено',
-    badge: 'border-slate-400/25 bg-slate-500/20 text-slate-200',
+    badge: 'border-slate-300/25 bg-slate-500/30 text-slate-100',
     dot: 'bg-slate-300',
   },
 };
@@ -75,13 +75,13 @@ export const VISIBILITY_META: Record<
     label: 'Общее желание',
     short: 'Общее',
     description: 'Увидит второй участник пары. Можно вместе менять статус, комментировать и реагировать.',
-    badge: 'border-pink-400/25 bg-pink-500/15 text-pink-100',
+    badge: 'border-pink-300/30 bg-pink-500/25 text-pink-50',
   },
   personal: {
     label: 'Личное желание',
     short: 'Личное',
     description: 'Видно только тебе. Ты сможешь открыть его партнёру позже.',
-    badge: 'border-white/15 bg-white/8 text-white/75',
+    badge: 'border-white/15 bg-slate-900/50 text-white/80',
   },
 };
 

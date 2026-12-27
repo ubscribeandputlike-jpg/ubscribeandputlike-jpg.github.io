@@ -47,22 +47,22 @@ export function BottomNav({ onCreate }: BottomNavProps) {
         key={item.key}
         to={item.to}
         aria-current={active ? 'page' : undefined}
-        className="group flex min-h-[3.6rem] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-2xl px-1 outline-none transition focus-visible:bg-white/8"
+        className="group flex min-h-[3.55rem] min-w-0 flex-1 flex-col items-center justify-center gap-1.5 rounded-[1.3rem] px-0.5 outline-none transition focus-visible:bg-white/[0.06]"
       >
         <span
           className={cn(
-            'flex h-8 w-12 items-center justify-center rounded-full transition-all duration-300',
+            'flex h-8 w-11 items-center justify-center rounded-full transition-all duration-300 group-active:scale-95',
             active
-              ? 'bg-gradient-to-r from-violet-500/35 to-pink-500/35 text-pink-50 shadow-[0_8px_22px_-12px_rgba(236,72,153,0.9)]'
-              : 'text-white/42 group-hover:bg-white/5 group-hover:text-white/75',
+              ? 'btn-brand border border-white/15 text-white'
+              : 'text-white/55 group-hover:bg-white/[0.06] group-hover:text-white/85',
           )}
         >
-          <Icon className="size-[1.3rem]" strokeWidth={active ? 2.2 : 1.8} aria-hidden />
+          <Icon className="size-[1.2rem]" strokeWidth={active ? 2.2 : 1.8} aria-hidden />
         </span>
         <span
           className={cn(
-            'max-w-full truncate text-[10px] font-semibold leading-none tracking-[-0.01em] transition-colors',
-            active ? 'text-white' : 'text-white/38 group-hover:text-white/60',
+            'whitespace-nowrap text-[9.5px] font-bold leading-none tracking-[-0.01em] transition-colors min-[360px]:text-[10px]',
+            active ? 'text-white' : 'text-white/50 group-hover:text-white/75',
           )}
         >
           {item.label}
@@ -74,21 +74,39 @@ export function BottomNav({ onCreate }: BottomNavProps) {
   return (
     <nav
       aria-label="Основная навигация"
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[580px] px-3 pb-[max(0.55rem,env(safe-area-inset-bottom))]"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[600px] px-3 pb-[max(0.65rem,env(safe-area-inset-bottom))] min-[380px]:px-3.5"
     >
-      <div className="glass-strong pointer-events-auto relative flex items-end justify-between gap-0.5 rounded-[1.85rem] px-1.5 pb-1.5 pt-1 shadow-[0_26px_60px_-18px_rgba(0,0,0,0.9)]">
+      <div className="nav-dock pointer-events-auto relative flex items-end justify-between gap-0.5 rounded-[2rem] px-1.5 pb-2 pt-2">
         {LEFT_ITEMS.map(renderItem)}
 
-        <div className="relative flex w-[4.75rem] shrink-0 flex-col items-center justify-end">
+        <div className="relative flex min-h-[3.55rem] w-[4rem] shrink-0 flex-col items-center justify-end min-[380px]:w-[4.5rem]">
+          <span
+            className="pointer-events-none absolute bottom-[1.7rem] left-1/2 size-[3.9rem] -translate-x-1/2 rounded-[1.5rem] bg-gradient-to-br from-violet-500 to-pink-500 opacity-55 blur-xl"
+            aria-hidden="true"
+          />
           <button
             type="button"
             onClick={onCreate}
             aria-label="Добавить желание"
-            className="pressable -mt-7 flex size-[3.35rem] items-center justify-center rounded-[1.25rem] border border-white/25 bg-gradient-to-br from-violet-500 via-fuchsia-500 to-pink-500 text-white shadow-[0_18px_38px_-10px_rgba(236,72,153,0.95)] transition hover:brightness-110 active:scale-95"
+            className="pressable absolute bottom-[1.35rem] left-1/2 flex size-[3.5rem] -translate-x-1/2 items-center justify-center rounded-[1.3rem] text-white shadow-[0_20px_40px_-12px_rgba(244,63,142,0.92)] transition hover:brightness-110 active:scale-90"
           >
-            <Plus className="size-7" strokeWidth={2.4} aria-hidden />
+            <span
+              className="absolute inset-0 rounded-[1.3rem] bg-gradient-to-br from-violet-500 via-fuchsia-500 to-[#f43f8e]"
+              aria-hidden="true"
+            />
+            <span
+              className="absolute inset-[1.5px] rounded-[1.15rem] border border-white/25"
+              aria-hidden="true"
+            />
+            <span
+              className="absolute inset-x-2.5 top-1 h-1/3 rounded-full bg-white/25 blur-[6px]"
+              aria-hidden="true"
+            />
+            <Plus className="relative size-7" strokeWidth={2.5} aria-hidden />
           </button>
-          <span className="mt-0.5 text-[10px] font-semibold leading-none text-pink-100/75">Добавить</span>
+          <span className="relative pb-0.5 text-[10px] font-bold leading-none text-pink-100/85">
+            Добавить
+          </span>
         </div>
 
         {RIGHT_ITEMS.map(renderItem)}

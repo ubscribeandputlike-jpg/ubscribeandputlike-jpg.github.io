@@ -2,6 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import {
+  AtSign,
   Bell,
   BellRing,
   Check,
@@ -10,6 +11,7 @@ import {
   ChevronUp,
   Download,
   FolderHeart,
+  Heart,
   HeartCrack,
   HeartHandshake,
   KeyRound,
@@ -22,6 +24,7 @@ import {
   SlidersHorizontal,
   Smartphone,
   Trash2,
+  UserPlus,
   UserRound,
   Users,
 } from 'lucide-react';
@@ -93,26 +96,33 @@ function SettingsCard({
   tone?: 'default' | 'danger';
 }) {
   return (
-    <section className="glass rounded-[1.75rem] p-4">
-      <div className="flex items-start gap-3">
+    <section className="glass ring-gradient relative overflow-hidden rounded-[2rem] p-4 sm:p-5">
+      <div
+        className={cn(
+          'pointer-events-none absolute -right-16 -top-20 size-48 rounded-full blur-3xl',
+          tone === 'danger' ? 'bg-rose-500/[0.1]' : 'bg-pink-500/[0.09]',
+        )}
+        aria-hidden="true"
+      />
+      <div className="relative flex items-start gap-3">
         <span
           className={cn(
-            'flex size-10 shrink-0 items-center justify-center rounded-2xl border',
+            'flex size-11 shrink-0 items-center justify-center rounded-[1.05rem] border shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]',
             tone === 'danger'
-              ? 'border-rose-300/20 bg-rose-500/12 text-rose-200'
-              : 'border-white/10 bg-gradient-to-br from-violet-500/25 to-pink-500/20 text-pink-100',
+              ? 'border-rose-300/25 bg-rose-500/[0.14] text-rose-200'
+              : 'border-white/15 bg-gradient-to-br from-violet-500/80 via-fuchsia-500/75 to-pink-500/80 text-white shadow-[0_14px_28px_-14px_rgba(244,63,142,0.8)]',
           )}
         >
-          <Icon className="size-[18px]" aria-hidden />
+          <Icon className="size-[19px]" aria-hidden />
         </span>
         <div className="min-w-0 flex-1 pt-0.5">
-          <h2 className="text-[15px] font-bold tracking-[-0.01em] text-white">{title}</h2>
+          <h2 className="text-[16px] font-bold tracking-[-0.015em] text-white">{title}</h2>
           {description ? (
-            <p className="mt-0.5 text-xs leading-relaxed text-white/50">{description}</p>
+            <p className="mt-1 text-xs leading-relaxed text-white/50">{description}</p>
           ) : null}
         </div>
       </div>
-      <div className="mt-3.5">{children}</div>
+      <div className="relative mt-4">{children}</div>
     </section>
   );
 }
@@ -138,7 +148,7 @@ function IconButton({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'pressable flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/8 bg-white/[0.04] text-white/60 transition hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-35',
+        'surface-inset pressable flex size-10 shrink-0 items-center justify-center rounded-[0.95rem] text-white/60 transition hover:bg-white/[0.08] hover:text-white disabled:cursor-not-allowed disabled:opacity-35',
         tone === 'danger' && 'hover:border-rose-300/25 hover:bg-rose-500/15 hover:text-rose-200',
       )}
     >
@@ -207,32 +217,62 @@ function ProfileSection({
       title="Твой профиль"
       description="Имя и аватар видит партнёр — в желаниях и комментариях."
     >
-      <div className="flex items-center gap-4">
-        <Avatar emoji={emoji} color={color} size="xl" />
-        <div className="min-w-0 flex-1">
-          <label htmlFor="settings-name" className="mb-2 block text-[13px] font-semibold text-white/80">
-            Как тебя зовут
-          </label>
-          <input
-            id="settings-name"
-            type="text"
-            value={name}
-            onChange={(event) => {
-              setName(event.target.value);
-              if (error) setError(null);
-            }}
-            maxLength={60}
-            placeholder="Имя или ник"
-            autoComplete="nickname"
-            disabled={saving}
-            className="glass-input min-h-12 px-4 text-base"
-          />
+      {/* Визитка профиля */}
+      <div className="ring-gradient relative overflow-hidden rounded-[1.6rem] border border-white/[0.08] bg-[#160c2b]/70 p-4">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_100%_at_0%_0%,rgba(124,58,237,0.4),transparent_60%),radial-gradient(80%_90%_at_100%_0%,rgba(244,63,142,0.26),transparent_62%)]"
+          aria-hidden="true"
+        />
+        <div className="relative flex items-center gap-4">
+          <span className="relative shrink-0">
+            <span
+              className="absolute -inset-1.5 animate-glow rounded-[1.9rem] bg-gradient-to-br from-violet-500/50 to-pink-500/45 blur-xl"
+              aria-hidden="true"
+            />
+            <Avatar
+              emoji={emoji}
+              color={color}
+              size="xl"
+              className="relative ring-2 ring-white/20 ring-offset-2 ring-offset-[#140b26]"
+            />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-pink-100/60">
+              Ты в US TWO
+            </p>
+            <p className="text-gradient mt-1.5 truncate font-display text-[1.65rem] font-semibold italic leading-none">
+              {cleanName || 'Твоё имя'}
+            </p>
+            <p className="mt-2 text-[11.5px] leading-snug text-white/45">
+              Таким тебя видят партнёр и ваши желания
+            </p>
+          </div>
         </div>
       </div>
 
       <div className="mt-4">
-        <p className="mb-2 text-[13px] font-semibold text-white/80">Эмодзи-аватар</p>
-        <div className="grid grid-cols-6 gap-2">
+        <label htmlFor="settings-name" className="mb-2 block text-[13px] font-semibold text-white/82">
+          Как тебя зовут
+        </label>
+        <input
+          id="settings-name"
+          type="text"
+          value={name}
+          onChange={(event) => {
+            setName(event.target.value);
+            if (error) setError(null);
+          }}
+          maxLength={60}
+          placeholder="Имя или ник"
+          autoComplete="nickname"
+          disabled={saving}
+          className="glass-input min-h-[3.25rem] px-4 text-base font-medium"
+        />
+      </div>
+
+      <div className="mt-4">
+        <p className="mb-2 text-[13px] font-semibold text-white/82">Эмодзи-аватар</p>
+        <div className="surface-inset grid grid-cols-4 gap-2 rounded-[1.4rem] p-2.5 min-[400px]:grid-cols-6">
           {AVATAR_EMOJIS.map((item) => {
             const active = emoji === item;
             return (
@@ -244,10 +284,10 @@ function ProfileSection({
                 disabled={saving}
                 onClick={() => setEmoji(item)}
                 className={cn(
-                  'pressable flex aspect-square min-h-11 items-center justify-center rounded-2xl border text-xl leading-none transition',
+                  'pressable flex aspect-square min-h-11 items-center justify-center rounded-[1rem] border text-xl leading-none transition',
                   active
-                    ? 'border-pink-300/50 bg-gradient-to-br from-violet-500/35 to-pink-500/35 shadow-[0_10px_26px_-14px_rgba(236,72,153,0.9)]'
-                    : 'border-white/8 bg-white/[0.04] hover:bg-white/8',
+                    ? 'border-pink-300/50 bg-gradient-to-br from-violet-500/40 to-pink-500/35 shadow-[0_12px_26px_-14px_rgba(244,63,142,0.9)]'
+                    : 'border-transparent bg-white/[0.025] hover:border-white/10 hover:bg-white/[0.07]',
                 )}
               >
                 <span aria-hidden="true">{item}</span>
@@ -258,7 +298,7 @@ function ProfileSection({
       </div>
 
       <div className="mt-4">
-        <p className="mb-2 text-[13px] font-semibold text-white/80">Цвет аватара</p>
+        <p className="mb-2 text-[13px] font-semibold text-white/82">Цвет аватара</p>
         <div className="flex flex-wrap gap-2.5">
           {COLOR_KEYS.map((key) => {
             const palette = CATEGORY_COLORS[key];
@@ -272,14 +312,14 @@ function ProfileSection({
                 disabled={saving}
                 onClick={() => setColor(key)}
                 className={cn(
-                  'pressable flex size-11 items-center justify-center rounded-2xl border-2 bg-gradient-to-br transition',
+                  'pressable flex size-11 items-center justify-center rounded-[1rem] border-2 bg-gradient-to-br transition',
                   palette.swatch,
                   active
-                    ? 'border-white shadow-[0_0_0_3px_rgba(244,114,182,0.28)]'
-                    : 'border-white/10 opacity-65 hover:opacity-100',
+                    ? 'scale-105 border-white shadow-[0_0_0_4px_rgba(244,63,142,0.26),0_10px_22px_-10px_rgba(0,0,0,0.7)]'
+                    : 'border-white/10 opacity-60 hover:opacity-100',
                 )}
               >
-                {active ? <Check className="size-4 text-white" aria-hidden /> : null}
+                {active ? <Check className="size-4 text-white drop-shadow" aria-hidden /> : null}
               </button>
             );
           })}
@@ -287,17 +327,14 @@ function ProfileSection({
       </div>
 
       {error ? (
-        <p
-          role="alert"
-          className="mt-4 rounded-xl border border-rose-400/20 bg-rose-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-rose-100"
-        >
+        <p role="alert" className="error-banner mt-4">
           {error}
         </p>
       ) : null}
 
       <Button
         fullWidth
-        className="mt-4"
+        className={cn('mt-4', changed && 'btn-brand ring-gradient')}
         loading={saving}
         disabled={!changed}
         onClick={() => void handleSave()}
@@ -363,48 +400,75 @@ function PairSection({
       title="Ваша пара"
       description="Название пары, участники и приглашение для второй половинки."
     >
-      <div className="space-y-2.5">
+      <div className="relative grid grid-cols-2 gap-2.5">
         {members.map((member) => {
           const isMe = member.user_id === userId;
+          const isOwner = member.role === 'owner';
           return (
             <div
               key={member.user_id}
-              className="flex items-center gap-3 rounded-2xl border border-white/8 bg-white/[0.035] px-3.5 py-3"
+              className="surface-inset flex min-w-0 flex-col items-center gap-2.5 rounded-[1.4rem] px-2.5 pb-3.5 pt-4 text-center"
             >
               <Avatar
                 emoji={member.profile?.avatar_emoji}
                 color={member.profile?.avatar_color}
-                size="md"
+                size="lg"
+                ring
+                className="ring-offset-[#140c26]"
               />
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-bold text-white">
-                  {member.profile?.display_name ?? 'Участник'}
+              <div className="w-full min-w-0">
+                <p className="flex min-w-0 items-center justify-center gap-1.5 text-sm font-bold text-white">
+                  <span className="truncate">{member.profile?.display_name ?? 'Участник'}</span>
                   {isMe ? (
-                    <span className="ml-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-pink-200/60">
+                    <span className="shrink-0 rounded-full bg-pink-500/20 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none tracking-[0.1em] text-pink-100">
                       ты
                     </span>
                   ) : null}
                 </p>
-                <p className="mt-0.5 text-[11px] text-white/42">
-                  {member.role === 'owner' ? 'Создатель(ница) пары' : 'Участник пары'}
+                <p className="mt-1 truncate text-[11px] text-white/42">
+                  {isOwner ? 'Создатель(ница) пары' : 'Участник пары'}
                 </p>
               </div>
-              {member.role === 'owner' ? (
-                <span className="shrink-0 rounded-full border border-amber-300/20 bg-amber-400/10 px-2.5 py-1 text-[10px] font-semibold text-amber-100/90">
-                  основатель(ница)
+              {isOwner ? (
+                <span className="max-w-full truncate rounded-full border border-amber-200/20 bg-amber-300/[0.09] px-2.5 py-1 text-[9.5px] font-semibold leading-none text-amber-100/90">
+                  Основатель(ница)
                 </span>
               ) : null}
             </div>
           );
         })}
+
+        {members.length < 2 ? (
+          <div className="flex min-h-[8.5rem] flex-col items-center justify-center gap-2.5 rounded-[1.4rem] border border-dashed border-white/12 bg-white/[0.018] px-2.5 py-4 text-center">
+            <span className="flex size-12 items-center justify-center rounded-2xl border border-dashed border-white/15 bg-white/[0.03] text-white/35">
+              <UserPlus className="size-5" aria-hidden />
+            </span>
+            <p className="text-xs leading-snug text-white/42">
+              Здесь появится
+              <br />
+              твой партнёр
+            </p>
+          </div>
+        ) : null}
+
+        {members.length >= 2 ? (
+          <span
+            className="absolute left-1/2 top-10 z-10 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#170b2c] shadow-[0_10px_22px_-8px_rgba(0,0,0,0.85)]"
+            aria-hidden="true"
+          >
+            <Heart className="size-3.5 fill-pink-400 text-pink-300" />
+          </span>
+        ) : null}
       </div>
 
       {members.length < 2 ? (
         <InviteCard couple={couple} className="mt-4" />
       ) : (
-        <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-emerald-300/15 bg-emerald-500/8 px-4 py-3">
-          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-200" aria-hidden />
-          <p className="text-xs leading-relaxed text-emerald-50/70">
+        <div className="ring-gradient mt-4 flex items-start gap-3 overflow-hidden rounded-[1.4rem] border border-emerald-300/15 bg-emerald-500/[0.08] px-4 py-3.5">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-[0.8rem] border border-emerald-300/20 bg-emerald-400/[0.14] text-emerald-200">
+            <CheckCircle2 className="size-4" aria-hidden />
+          </span>
+          <p className="pt-0.5 text-xs leading-relaxed text-emerald-50/72">
             В паре уже два участника — приглашение больше не нужно. Если партнёр захочет уйти, он
             сможет сделать это в своих настройках.
           </p>
@@ -412,7 +476,7 @@ function PairSection({
       )}
 
       <div className="mt-4">
-        <label htmlFor="settings-couple-name" className="mb-2 block text-[13px] font-semibold text-white/80">
+        <label htmlFor="settings-couple-name" className="mb-2 block text-[13px] font-semibold text-white/82">
           Название пары
         </label>
         <div className="flex flex-col gap-2.5 min-[420px]:flex-row">
@@ -428,11 +492,11 @@ function PairSection({
             placeholder="Наша история"
             autoComplete="off"
             disabled={saving}
-            className="glass-input min-h-12 flex-1 px-4 text-base"
+            className="glass-input min-h-[3.25rem] flex-1 px-4 text-base font-medium"
           />
           <Button
             variant="secondary"
-            className="shrink-0"
+            className={cn('shrink-0', changed && 'btn-brand border-white/15 text-white')}
             loading={saving}
             disabled={!changed}
             onClick={() => void handleSave()}
@@ -441,10 +505,7 @@ function PairSection({
           </Button>
         </div>
         {error ? (
-          <p
-            role="alert"
-            className="mt-2 rounded-xl border border-rose-400/20 bg-rose-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-rose-100"
-          >
+          <p role="alert" className="error-banner mt-2.5">
             {error}
           </p>
         ) : null}
@@ -537,7 +598,7 @@ function CategoriesSection({
       description="Переименовывайте, меняйте порядок и добавляйте свои."
     >
       {categories.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-white/10 px-4 py-5 text-center text-xs leading-relaxed text-white/45">
+        <p className="rounded-[1.35rem] border border-dashed border-white/12 bg-white/[0.02] px-4 py-6 text-center text-xs leading-relaxed text-white/45">
           Категорий пока нет. Создайте первую — например, «Романтика» или «Приключения».
         </p>
       ) : (
@@ -545,23 +606,23 @@ function CategoriesSection({
           {categories.map((category, index) => {
             const count = wishes.filter((wish) => wish.category_id === category.id).length;
             return (
-              <li
-                key={category.id}
-                className="rounded-2xl border border-white/8 bg-white/[0.035] p-3"
-              >
+              <li key={category.id} className="surface-inset rounded-[1.4rem] p-3.5">
                 <div className="flex items-center gap-3">
                   <CategoryIcon emoji={category.emoji} color={category.color} size="md" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-bold text-white">{category.name}</p>
-                    <p className="mt-0.5 truncate text-[11px] text-white/42">
+                    <p className="truncate text-sm font-bold tracking-[-0.01em] text-white">
+                      {category.name}
+                    </p>
+                    <p className="mt-1 truncate text-[11px] leading-none text-white/42">
                       {category.description || 'Без описания'}
-                      {' · '}
+                    </p>
+                    <p className="mt-1.5 text-[10.5px] font-semibold leading-none text-pink-100/50">
                       {count} {pluralize(count, ['желание', 'желания', 'желаний'])}
                     </p>
                   </div>
                 </div>
-                <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-white/6 pt-2.5">
-                  <div className="flex items-center gap-1">
+                <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/[0.06] pt-3">
+                  <div className="flex items-center gap-1.5">
                     <IconButton
                       label={`Поднять категорию «${category.name}» выше`}
                       disabled={index === 0 || reorderPending}
@@ -602,9 +663,9 @@ function CategoriesSection({
       )}
 
       <Button
-        variant="secondary"
+        variant="soft"
         fullWidth
-        className="mt-4"
+        className="mt-4 border-dashed border-white/12"
         onClick={() => setModal({ category: null })}
         leftIcon={<Plus className="size-[18px]" aria-hidden />}
       >
@@ -745,8 +806,8 @@ function PreferencesSection({ profile }: { profile: Profile }) {
       title="Приватность и уведомления"
       description="Какими по умолчанию будут новые желания и о чём уведомлять."
     >
-      <div>
-        <p className="mb-2 text-[13px] font-semibold text-white/80">
+      <div className="surface-inset rounded-[1.4rem] p-3.5">
+        <p className="mb-2.5 text-[13px] font-semibold text-white/85">
           Приватность новых желаний по умолчанию
         </p>
         <SegmentedControl
@@ -756,7 +817,7 @@ function PreferencesSection({ profile }: { profile: Profile }) {
           ariaLabel="Приватность новых желаний по умолчанию"
           disabled={visibilityPending !== null}
         />
-        <p className="mt-2 text-[11px] leading-relaxed text-white/45">
+        <p className="mt-2.5 text-[11px] leading-relaxed text-white/45">
           {profile.default_visibility === 'shared'
             ? 'Новое желание увидит партнёр. В форме создания видимость можно поменять.'
             : 'Новое желание будет видно только тебе. В форме создания видимость можно поменять.'}
@@ -765,16 +826,13 @@ function PreferencesSection({ profile }: { profile: Profile }) {
 
       <div className="divider my-4" />
 
-      <p className="text-[13px] font-semibold text-white/80">Уведомления в приложении</p>
-      <p className="mb-2 text-[11px] leading-relaxed text-white/45">
+      <p className="px-0.5 text-[13px] font-semibold text-white/85">Уведомления в приложении</p>
+      <p className="mb-2.5 mt-1 px-0.5 text-[11px] leading-relaxed text-white/45">
         Колокольчик и всплывающие карточки — пока приложение открыто.
       </p>
-      <ul className="space-y-1">
+      <ul className="surface-inset divide-y divide-white/[0.055] rounded-[1.4rem] px-3.5">
         {NOTIFICATION_PREFERENCES.map((preference) => (
-          <li
-            key={preference.key}
-            className="flex items-center justify-between gap-3 rounded-2xl px-1 py-2.5"
-          >
+          <li key={preference.key} className="flex items-center justify-between gap-3 py-3.5">
             <div className="min-w-0 flex-1">
               <p className="text-[13px] font-semibold text-white/88">{preference.title}</p>
               <p className="mt-0.5 text-[11px] leading-relaxed text-white/42">
@@ -791,25 +849,25 @@ function PreferencesSection({ profile }: { profile: Profile }) {
         ))}
       </ul>
 
-      <div className="mt-3 rounded-2xl border border-white/8 bg-white/[0.035] p-3.5">
+      <div className="ring-gradient mt-3.5 rounded-[1.4rem] border border-white/[0.08] bg-white/[0.03] p-3.5">
         <div className="flex items-start gap-3">
           <span
             className={cn(
-              'flex size-9 shrink-0 items-center justify-center rounded-xl border',
+              'flex size-10 shrink-0 items-center justify-center rounded-[0.95rem] border shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]',
               permission === 'granted'
-                ? 'border-emerald-300/20 bg-emerald-500/12 text-emerald-200'
-                : 'border-white/10 bg-white/[0.05] text-pink-100',
+                ? 'border-emerald-300/20 bg-emerald-500/15 text-emerald-200'
+                : 'border-white/10 bg-white/[0.055] text-pink-100',
             )}
           >
             {permission === 'granted' ? (
-              <BellRing className="size-4" aria-hidden />
+              <BellRing className="size-[18px]" aria-hidden />
             ) : (
-              <Bell className="size-4" aria-hidden />
+              <Bell className="size-[18px]" aria-hidden />
             )}
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-[13px] font-semibold text-white/88">Системные уведомления браузера</p>
-            <p className="mt-0.5 text-[11px] leading-relaxed text-white/42">
+            <p className="mt-1 text-[11px] leading-relaxed text-white/42">
               {permission === 'granted'
                 ? 'Разрешены. Пока US TWO открыто, вы увидите системное уведомление о новых событиях.'
                 : permission === 'denied'
@@ -820,7 +878,7 @@ function PreferencesSection({ profile }: { profile: Profile }) {
             </p>
             {permission === 'default' ? (
               <Button
-                variant="secondary"
+                variant="soft"
                 size="sm"
                 className="mt-2.5"
                 loading={requesting}
@@ -831,7 +889,7 @@ function PreferencesSection({ profile }: { profile: Profile }) {
             ) : null}
           </div>
         </div>
-        <p className="mt-3 border-t border-white/6 pt-2.5 text-[11px] leading-relaxed text-white/38">
+        <p className="mt-3 border-t border-white/[0.06] pt-3 text-[11px] leading-relaxed text-white/38">
           Уведомления приходят, только пока приложение открыто (web-push не подключён). На iPhone они
           работают после установки на экран «Домой».
         </p>
@@ -887,9 +945,11 @@ function InstallSection() {
       description="Добавьте US TWO на экран «Домой» — оно откроется как отдельное приложение."
     >
       {installed ? (
-        <div className="flex items-start gap-3 rounded-2xl border border-emerald-300/15 bg-emerald-500/8 px-4 py-3.5">
-          <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-200" aria-hidden />
-          <div className="min-w-0">
+        <div className="ring-gradient flex items-start gap-3 rounded-[1.4rem] border border-emerald-300/15 bg-emerald-500/[0.08] px-4 py-3.5">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-[0.85rem] border border-emerald-300/20 bg-emerald-400/[0.14] text-emerald-200">
+            <CheckCircle2 className="size-[18px]" aria-hidden />
+          </span>
+          <div className="min-w-0 pt-0.5">
             <p className="text-[13px] font-semibold text-emerald-50">Приложение установлено</p>
             <p className="mt-0.5 text-[11px] leading-relaxed text-emerald-50/55">
               US TWO уже открывается как отдельное приложение на этом устройстве.
@@ -900,27 +960,28 @@ function InstallSection() {
         <>
           <Button
             fullWidth
+            className="btn-brand ring-gradient"
             loading={installing}
             onClick={() => void handleInstall()}
             leftIcon={<Download className="size-[18px]" aria-hidden />}
           >
             Установить приложение
           </Button>
-          <p className="mt-2 text-[11px] leading-relaxed text-white/42">
+          <p className="mt-3 text-[11px] leading-relaxed text-white/42">
             Браузер предложит подтвердить установку. После этого значок US TWO появится на экране
             «Домой» или на рабочем столе.
           </p>
         </>
       ) : isIOS ? (
         <>
-          <ol className="space-y-2.5">
+          <ol className="surface-inset space-y-3 rounded-[1.4rem] p-3.5">
             {[
               'Откройте этот сайт в Safari на iPhone или iPad.',
               'Нажмите «Поделиться» — квадрат со стрелкой вверх.',
               'Выберите «На экран „Домой“» и нажмите «Добавить».',
             ].map((step, index) => (
               <li key={step} className="flex items-start gap-3 text-[13px] leading-relaxed text-white/70">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/[0.06] text-[11px] font-bold text-pink-100">
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-full border border-pink-300/25 bg-gradient-to-br from-violet-500/40 to-pink-500/35 text-[11px] font-bold text-pink-50">
                   {index + 1}
                 </span>
                 <span>{step}</span>
@@ -935,14 +996,14 @@ function InstallSection() {
         </>
       ) : (
         <>
-          <ol className="space-y-2.5">
+          <ol className="surface-inset space-y-3 rounded-[1.4rem] p-3.5">
             {[
               'Откройте этот сайт в Chrome на Android.',
               'Нажмите меню ⋮ в правом верхнем углу.',
               'Выберите «Установить приложение» или «Добавить на главный экран» и подтвердите.',
             ].map((step, index) => (
               <li key={step} className="flex items-start gap-3 text-[13px] leading-relaxed text-white/70">
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/[0.06] text-[11px] font-bold text-pink-100">
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-full border border-pink-300/25 bg-gradient-to-br from-violet-500/40 to-pink-500/35 text-[11px] font-bold text-pink-50">
                   {index + 1}
                 </span>
                 <span>{step}</span>
@@ -956,7 +1017,7 @@ function InstallSection() {
         </>
       )}
 
-      <p className="mt-3 border-t border-white/6 pt-3 text-[11px] leading-relaxed text-white/38">
+      <p className="mt-3 border-t border-white/[0.06] pt-3 text-[11px] leading-relaxed text-white/38">
         Офлайн работает только оболочка приложения. Желания, фото и комментарии требуют интернета —
         офлайн-синхронизация не реализована.
       </p>
@@ -1037,13 +1098,20 @@ function AccountSection({ login }: { login: string }) {
       title="Аккаунт"
       description="Логин и пароль для входа в US TWO на любом устройстве. Почта не используется."
     >
-      <div className="rounded-2xl border border-white/8 bg-white/[0.035] px-4 py-3">
-        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/35">Твой логин</p>
-        <p className="mt-1 break-all font-mono text-lg font-bold tracking-[0.06em] text-white">
-          {login || '—'}
-        </p>
+      <div className="surface-inset ring-gradient flex items-center gap-3.5 overflow-hidden rounded-[1.4rem] px-4 py-3.5">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-[1rem] border border-white/10 bg-gradient-to-br from-violet-500/40 to-pink-500/30 text-pink-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]">
+          <AtSign className="size-5" aria-hidden />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-white/38">
+            Твой логин
+          </p>
+          <p className="mt-1.5 break-all font-mono text-xl font-bold leading-none tracking-[0.06em] text-white">
+            {login || '—'}
+          </p>
+        </div>
       </div>
-      <p className="mt-2.5 text-[11px] leading-relaxed text-white/40">
+      <p className="mt-3 text-[11px] leading-relaxed text-white/40">
         Сообщите логин партнёру, только если хотите, чтобы он мог войти под вашим аккаунтом. Обычно у
         каждого участника свой логин. Если пароль забыт — его можно сменить здесь, пока вы вошли.
       </p>
@@ -1069,6 +1137,7 @@ function AccountSection({ login }: { login: string }) {
       <Modal
         open={passwordOpen}
         onClose={closePasswordModal}
+        eyebrow="Безопасность"
         title="Сменить пароль"
         description="Придумайте новый пароль — минимум 6 символов."
         closeDisabled={changingPassword}
@@ -1100,7 +1169,7 @@ function AccountSection({ login }: { login: string }) {
               placeholder="Минимум 6 символов"
               autoComplete="new-password"
               disabled={changingPassword}
-              className="glass-input min-h-12 px-4 text-base"
+              className="glass-input min-h-[3.1rem] px-4 text-base"
             />
           </div>
           <div>
@@ -1121,14 +1190,11 @@ function AccountSection({ login }: { login: string }) {
               placeholder="Ещё раз"
               autoComplete="new-password"
               disabled={changingPassword}
-              className="glass-input min-h-12 px-4 text-base"
+              className="glass-input min-h-[3.1rem] px-4 text-base"
             />
           </div>
           {passwordError ? (
-            <p
-              role="alert"
-              className="rounded-xl border border-rose-400/20 bg-rose-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-rose-100"
-            >
+            <p role="alert" className="error-banner">
               {passwordError}
             </p>
           ) : null}
@@ -1202,7 +1268,7 @@ function DangerZone({ couple, userId }: { couple: Couple; userId: string }) {
       description="Крайняя мера: действие нельзя отменить."
       tone="danger"
     >
-      <p className="text-xs leading-relaxed text-white/52">
+      <p className="rounded-[1.3rem] border border-rose-300/[0.12] bg-rose-500/[0.05] px-3.5 py-3 text-xs leading-relaxed text-white/55">
         Все ваши желания в этой паре — личные и общие — удалятся вместе с фото, комментариями и
         реакциями. Права создателя перейдут партнёру; если уходите последним(ей) — пара удалится.
         Желания партнёра останутся у него.
@@ -1258,7 +1324,7 @@ export function SettingsPage() {
         subtitle="Профиль, пара, категории, приватность и установка приложения"
       />
 
-      <div className="space-y-3.5">
+      <div className="space-y-4">
         <ProfileSection
           profile={profile}
           onSaved={(updated) => {

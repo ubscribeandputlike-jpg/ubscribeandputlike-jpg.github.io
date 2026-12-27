@@ -69,11 +69,11 @@ export function AppLayout() {
   if (coupleQuery.isError) {
     return (
       <div className="flex min-h-dvh items-center justify-center px-4 py-10">
-        <div className="glass w-full max-w-md rounded-[1.85rem] p-6 text-center">
-          <span className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl border border-rose-300/20 bg-rose-500/12 text-rose-200">
+        <div className="glass ring-gradient w-full max-w-md rounded-[2rem] p-6 text-center">
+          <span className="mx-auto mb-4 flex size-14 items-center justify-center rounded-[1.25rem] border border-rose-300/20 bg-rose-500/12 text-rose-200">
             <AlertTriangle className="size-6" aria-hidden />
           </span>
-          <h1 className="text-lg font-bold text-white">Не удалось загрузить вашу пару</h1>
+          <h1 className="font-display text-[1.5rem] font-semibold text-white">Не удалось загрузить вашу пару</h1>
           <p className="mt-2 text-sm leading-relaxed text-white/55">
             {getErrorMessage(coupleQuery.error)}
           </p>
@@ -103,8 +103,8 @@ export function AppLayout() {
   const outletContext: AppOutletContext = { openCreateWish };
 
   return (
-    <div className="relative mx-auto min-h-dvh w-full max-w-[580px] sm:border-x sm:border-white/[0.045] sm:bg-[#08040f]/25 sm:shadow-[0_0_120px_rgba(0,0,0,0.45)]">
-      <main className="relative z-10 px-4 pb-nav pt-[max(1rem,env(safe-area-inset-top))] sm:px-5">
+    <div className="relative mx-auto min-h-dvh w-full max-w-[600px] sm:border-x sm:border-white/[0.05] sm:bg-[#07040f]/30 sm:shadow-[0_0_140px_rgba(0,0,0,0.55)]">
+      <main className="relative z-10 px-4 pb-nav pt-[max(1.15rem,env(safe-area-inset-top))] sm:px-6">
         <div key={location.pathname} className="animate-page">
           <Outlet context={outletContext} />
         </div>

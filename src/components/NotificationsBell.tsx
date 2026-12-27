@@ -36,10 +36,10 @@ const TYPE_ICON: Record<NotificationType, typeof Sparkles> = {
 };
 
 const TYPE_TINT: Record<NotificationType, string> = {
-  new_wish: 'border-violet-300/20 bg-violet-500/15 text-violet-100',
-  comment: 'border-sky-300/20 bg-sky-500/15 text-sky-100',
-  reaction: 'border-pink-300/20 bg-pink-500/15 text-pink-100',
-  status: 'border-amber-300/20 bg-amber-500/15 text-amber-100',
+  new_wish: 'border-violet-300/25 bg-violet-500/[0.18] text-violet-100',
+  comment: 'border-sky-300/25 bg-sky-500/[0.16] text-sky-100',
+  reaction: 'border-pink-300/25 bg-pink-500/[0.16] text-pink-100',
+  status: 'border-amber-300/25 bg-amber-500/[0.14] text-amber-100',
 };
 
 export function NotificationsBell() {
@@ -101,12 +101,12 @@ export function NotificationsBell() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="glass-soft pressable relative flex size-11 items-center justify-center rounded-2xl text-white/75 transition hover:bg-white/10 hover:text-white"
+        className="glass-soft pressable relative flex size-11 items-center justify-center rounded-[1.05rem] text-white/75 transition hover:border-white/15 hover:bg-white/[0.09] hover:text-white"
         aria-label={unreadCount > 0 ? `Уведомления, непрочитанных: ${unreadCount}` : 'Уведомления'}
       >
         <Bell className="size-5" aria-hidden />
         {unreadCount > 0 ? (
-          <span className="absolute -right-1 -top-1 flex min-w-5 items-center justify-center rounded-full border-2 border-[#0d0719] bg-gradient-to-br from-rose-400 to-pink-600 px-1 text-[10px] font-bold leading-[1.15rem] text-white">
+          <span className="absolute -right-1 -top-1 flex min-w-5 items-center justify-center rounded-full border-2 border-[#0d0719] bg-gradient-to-br from-rose-400 to-pink-600 px-1 text-[10px] font-bold leading-[1.15rem] text-white shadow-[0_6px_14px_-4px_rgba(244,63,142,0.9)]">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         ) : null}
@@ -115,11 +115,16 @@ export function NotificationsBell() {
       <Modal
         open={open}
         onClose={() => setOpen(false)}
+        eyebrow="События пары"
         title="Уведомления"
-        description="События вашей пары: новые желания, комментарии и реакции."
+        description="Новые желания, комментарии и реакции — всё самое важное."
       >
         {unreadCount > 0 ? (
-          <div className="mb-3 flex justify-end">
+          <div className="mb-3.5 flex items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-2 text-xs font-medium text-white/50">
+              <span className="size-1.5 rounded-full bg-pink-400 shadow-[0_0_8px_rgba(244,63,142,0.9)]" aria-hidden="true" />
+              Непрочитанных: {unreadCount}
+            </span>
             <Button
               variant="soft"
               size="sm"
@@ -134,9 +139,9 @@ export function NotificationsBell() {
 
         {notificationsQuery.isLoading ? (
           <div className="space-y-2.5">
-            <Skeleton className="h-20 w-full" />
-            <Skeleton className="h-20 w-full" />
-            <Skeleton className="h-20 w-full" />
+            <Skeleton className="h-[4.75rem] w-full rounded-[1.35rem]" />
+            <Skeleton className="h-[4.75rem] w-full rounded-[1.35rem]" />
+            <Skeleton className="h-[4.75rem] w-full rounded-[1.35rem]" />
           </div>
         ) : notificationsQuery.isError ? (
           <EmptyState
@@ -166,38 +171,47 @@ export function NotificationsBell() {
                 <li key={notification.id}>
                   <div
                     className={cn(
-                      'group flex items-start gap-3 rounded-2xl border p-3 transition',
+                      'group relative flex items-start gap-2 overflow-hidden rounded-[1.35rem] border p-2.5 transition',
                       unread
-                        ? 'border-pink-300/18 bg-gradient-to-br from-violet-500/12 to-pink-500/8'
-                        : 'border-white/7 bg-white/[0.025]',
+                        ? 'border-pink-300/20 bg-gradient-to-br from-violet-500/[0.16] to-pink-500/[0.08] shadow-[0_16px_34px_-24px_rgba(244,63,142,0.75)]'
+                        : 'border-white/[0.06] bg-white/[0.025]',
                     )}
                   >
+                    {unread ? (
+                      <span
+                        className="absolute inset-y-3 left-0 w-[3px] rounded-r-full bg-gradient-to-b from-violet-400 to-pink-400"
+                        aria-hidden="true"
+                      />
+                    ) : null}
                     <button
                       type="button"
                       onClick={() => handleOpenItem(notification)}
-                      className="flex min-w-0 flex-1 items-start gap-3 text-left"
+                      className="flex min-w-0 flex-1 items-start gap-3 rounded-[1rem] p-1 text-left outline-none transition hover:bg-white/[0.03] focus-visible:ring-2 focus-visible:ring-pink-400/60"
                     >
                       <span
                         className={cn(
-                          'mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl border',
+                          'mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-[0.95rem] border shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]',
                           TYPE_TINT[notification.type] ?? TYPE_TINT.new_wish,
                         )}
                       >
-                        <Icon className="size-4" aria-hidden />
+                        <Icon className="size-[17px]" aria-hidden />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="flex items-center gap-2">
-                          <span className="truncate text-[13px] font-bold text-white">
+                        <span className="flex items-start gap-2">
+                          <span className="line-clamp-2 text-[13px] font-bold leading-snug tracking-[-0.01em] text-white">
                             {notification.title}
                           </span>
                           {unread ? (
-                            <span className="size-1.5 shrink-0 rounded-full bg-pink-400" aria-label="Непрочитанное" />
+                            <span
+                              className="mt-1.5 size-1.5 shrink-0 rounded-full bg-pink-400 shadow-[0_0_8px_rgba(244,63,142,0.9)]"
+                              aria-label="Непрочитанное"
+                            />
                           ) : null}
                         </span>
-                        <span className="mt-0.5 line-clamp-2 block text-xs leading-relaxed text-white/55">
+                        <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-white/55">
                           {notification.body}
                         </span>
-                        <span className="mt-1 block text-[11px] text-white/32">
+                        <span className="mt-1.5 block text-[11px] leading-none text-white/35">
                           {formatRelative(notification.created_at)}
                         </span>
                       </span>
@@ -206,7 +220,7 @@ export function NotificationsBell() {
                       type="button"
                       onClick={() => void handleDelete(notification)}
                       disabled={deletingId === notification.id}
-                      className="pressable flex size-9 shrink-0 items-center justify-center rounded-xl text-white/30 transition hover:bg-white/8 hover:text-rose-200 disabled:opacity-40"
+                      className="pressable flex size-9 shrink-0 items-center justify-center rounded-full text-white/30 transition hover:bg-white/[0.07] hover:text-rose-200 disabled:opacity-40"
                       aria-label="Удалить уведомление"
                     >
                       <Trash2 className="size-4" aria-hidden />

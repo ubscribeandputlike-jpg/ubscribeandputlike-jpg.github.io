@@ -36,7 +36,7 @@ export function ConfigMissing() {
         </p>
       </div>
 
-      <div className="glass space-y-4 rounded-[1.9rem] p-5 sm:p-6">
+      <div className="glass ring-gradient space-y-4 rounded-[2.05rem] p-5 sm:p-6">
         {steps.map((step, index) => {
           const Icon = step.icon;
           return (

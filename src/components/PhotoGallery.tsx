@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, ImageOff } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ImageOff, Images } from 'lucide-react';
 import type { AvatarColor, WishPhoto } from '../types';
 import { CATEGORY_COLORS } from '../lib/constants';
 import { cn } from '../lib/utils';
@@ -27,16 +27,20 @@ export function PhotoGallery({ photos, fallbackEmoji, fallbackColor }: PhotoGall
     return (
       <div
         className={cn(
-          'relative flex h-48 items-center justify-center overflow-hidden rounded-[1.75rem] border border-white/10 bg-gradient-to-br sm:h-56',
+          'relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[2rem] border border-white/[0.1] bg-gradient-to-br shadow-[0_28px_60px_-34px_rgba(0,0,0,0.9)] sm:aspect-[16/10]',
           palette.gradient,
         )}
         aria-hidden="true"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(70%_90%_at_15%_0%,rgba(255,255,255,0.28),transparent_60%)]" />
-        <span className="absolute -bottom-5 -right-2 text-[9rem] leading-none opacity-20 blur-[1px]">
+        <div className="absolute inset-0 bg-[radial-gradient(85%_90%_at_15%_0%,rgba(255,255,255,0.3),transparent_58%)]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10" />
+        <span className="absolute -bottom-8 -right-3 select-none text-[10rem] leading-none opacity-25 blur-[0.5px]">
           {fallbackEmoji ?? '✨'}
         </span>
-        <div className="relative flex size-20 items-center justify-center rounded-[1.7rem] border border-white/25 bg-white/15 text-4xl shadow-2xl backdrop-blur-md">
+        <span className="absolute left-5 top-5 rounded-full border border-white/20 bg-black/25 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-white/85 backdrop-blur-md">
+          Без фото
+        </span>
+        <div className="relative flex size-[5.5rem] items-center justify-center rounded-[1.9rem] border border-white/30 bg-white/[0.16] text-[2.7rem] shadow-[0_24px_48px_-18px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-md">
           {fallbackEmoji ?? '✨'}
         </div>
       </div>
@@ -61,7 +65,7 @@ export function PhotoGallery({ photos, fallbackEmoji, fallbackColor }: PhotoGall
       <div
         ref={scrollerRef}
         onScroll={handleScroll}
-        className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto rounded-[1.75rem] border border-white/10 bg-white/[0.035]"
+        className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-[2rem] border border-white/[0.1] bg-[#100a20] shadow-[0_28px_60px_-34px_rgba(0,0,0,0.9)]"
         aria-label={`Фотографии желания: ${photos.length}`}
       >
         {photos.map((photo) => {
@@ -69,7 +73,7 @@ export function PhotoGallery({ photos, fallbackEmoji, fallbackColor }: PhotoGall
           return (
             <div
               key={photo.id}
-              className="relative aspect-[4/3] w-full shrink-0 snap-center overflow-hidden bg-white/[0.04]"
+              className="relative aspect-[4/3] w-full shrink-0 snap-center overflow-hidden bg-white/[0.04] sm:aspect-[16/10]"
             >
               {!failed ? (
                 <img
@@ -89,7 +93,7 @@ export function PhotoGallery({ photos, fallbackEmoji, fallbackColor }: PhotoGall
               ) : (
                 <div
                   className={cn(
-                    'flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br text-white/60',
+                    'flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br text-white/70',
                     palette.gradient,
                   )}
                 >
@@ -98,7 +102,11 @@ export function PhotoGallery({ photos, fallbackEmoji, fallbackColor }: PhotoGall
                 </div>
               )}
               <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/35 to-transparent"
+                className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/35 to-transparent"
+                aria-hidden="true"
+              />
+              <div
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/45 to-transparent"
                 aria-hidden="true"
               />
             </div>
@@ -108,7 +116,8 @@ export function PhotoGallery({ photos, fallbackEmoji, fallbackColor }: PhotoGall
 
       {photos.length > 1 ? (
         <>
-          <span className="pointer-events-none absolute right-3 top-3 rounded-full border border-white/15 bg-black/40 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur-md">
+          <span className="pointer-events-none absolute right-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/45 px-2.5 py-1.5 text-[11px] font-bold leading-none text-white/90 backdrop-blur-xl">
+            <Images className="size-3.5" aria-hidden />
             {Math.min(activeIndex + 1, photos.length)} / {photos.length}
           </span>
 
@@ -116,7 +125,7 @@ export function PhotoGallery({ photos, fallbackEmoji, fallbackColor }: PhotoGall
             <button
               type="button"
               onClick={() => scrollTo(activeIndex - 1)}
-              className="pressable absolute left-2.5 top-1/2 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/40 text-white backdrop-blur-md hover:bg-black/60 sm:flex"
+              className="pressable absolute left-3 top-1/2 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/40 text-white backdrop-blur-xl transition hover:bg-black/60 sm:flex"
               aria-label="Предыдущее фото"
             >
               <ChevronLeft className="size-5" aria-hidden />
@@ -126,14 +135,14 @@ export function PhotoGallery({ photos, fallbackEmoji, fallbackColor }: PhotoGall
             <button
               type="button"
               onClick={() => scrollTo(activeIndex + 1)}
-              className="pressable absolute right-2.5 top-1/2 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/40 text-white backdrop-blur-md hover:bg-black/60 sm:flex"
+              className="pressable absolute right-3 top-1/2 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/40 text-white backdrop-blur-xl transition hover:bg-black/60 sm:flex"
               aria-label="Следующее фото"
             >
               <ChevronRight className="size-5" aria-hidden />
             </button>
           ) : null}
 
-          <div className="mt-3 flex justify-center gap-1.5" role="tablist" aria-label="Выбор фото">
+          <div className="mt-3.5 flex justify-center gap-1.5" role="tablist" aria-label="Выбор фото">
             {photos.map((photo, index) => (
               <button
                 key={photo.id}
@@ -144,7 +153,9 @@ export function PhotoGallery({ photos, fallbackEmoji, fallbackColor }: PhotoGall
                 onClick={() => scrollTo(index)}
                 className={cn(
                   'h-1.5 rounded-full transition-all duration-300',
-                  index === activeIndex ? 'w-6 bg-pink-300' : 'w-1.5 bg-white/20 hover:bg-white/35',
+                  index === activeIndex
+                    ? 'w-7 bg-gradient-to-r from-violet-400 to-pink-400 shadow-[0_0_10px_rgba(244,63,142,0.6)]'
+                    : 'w-1.5 bg-white/20 hover:bg-white/40',
                 )}
               />
             ))}

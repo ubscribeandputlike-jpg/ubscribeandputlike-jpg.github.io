@@ -16,7 +16,7 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold leading-none backdrop-blur-md',
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[10.5px] font-bold leading-none tracking-[0.01em] backdrop-blur-xl',
         meta.badge,
         className,
       )}
@@ -41,7 +41,7 @@ export function VisibilityBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold leading-none backdrop-blur-md',
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[10.5px] font-bold leading-none tracking-[0.01em] backdrop-blur-xl',
         meta.badge,
         className,
       )}
@@ -63,7 +63,7 @@ export function PriorityBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold leading-none',
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[10.5px] font-bold leading-none tracking-[0.01em]',
         meta.badge,
         className,
       )}

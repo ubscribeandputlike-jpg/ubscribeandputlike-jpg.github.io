@@ -32,7 +32,7 @@ function CodeInput({
 }) {
   return (
     <div>
-      <label htmlFor="invite-code" className="mb-2 block text-[13px] font-semibold text-white/80">
+      <label htmlFor="invite-code" className="mb-2 block text-[13px] font-semibold text-white/82">
         Код приглашения
       </label>
       <div className="relative">
@@ -52,7 +52,7 @@ function CodeInput({
           autoCorrect="off"
           autoComplete="off"
           spellCheck={false}
-          className="glass-input min-h-14 pl-12 pr-4 font-mono text-xl font-bold uppercase tracking-[0.22em] placeholder:text-white/20"
+          className="glass-input min-h-14 pl-12 pr-4 font-mono text-xl font-bold uppercase tracking-[0.22em] placeholder:text-white/20 sm:tracking-[0.26em]"
           aria-invalid={invalid || undefined}
         />
       </div>
@@ -131,19 +131,25 @@ export function JoinPage() {
       <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-4 py-10 pt-[max(2rem,env(safe-area-inset-top))]">
         <div className="mb-6 text-center">
           <Logo className="justify-center" />
-          <span className="mx-auto mt-7 flex size-16 items-center justify-center rounded-[1.4rem] border border-pink-300/20 bg-gradient-to-br from-violet-500/30 to-pink-500/25 text-pink-100 shadow-[0_20px_50px_-22px_rgba(236,72,153,0.9)]">
-            <HeartHandshake className="size-8" aria-hidden />
+          <span className="relative mx-auto mt-7 flex size-16 items-center justify-center">
+            <span
+              className="absolute -inset-1.5 animate-glow rounded-[1.7rem] bg-gradient-to-br from-violet-500/50 to-pink-500/45 blur-xl"
+              aria-hidden="true"
+            />
+            <span className="relative flex size-16 items-center justify-center rounded-[1.5rem] border border-white/20 bg-gradient-to-br from-violet-500/65 via-fuchsia-500/60 to-pink-500/65 text-white shadow-[0_22px_48px_-18px_rgba(244,63,142,0.9),inset_0_1px_0_rgba(255,255,255,0.3)]">
+              <HeartHandshake className="size-8" aria-hidden />
+            </span>
           </span>
-          <h1 className="mt-5 font-display text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.02em] text-white">
+          <h1 className="mt-6 font-display text-[2.35rem] font-semibold leading-[1.06] tracking-[-0.025em] text-white">
             Вас приглашают <span className="text-gradient-pink italic">в пару</span>
           </h1>
-          <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-white/52">
+          <p className="mx-auto mt-3.5 max-w-sm text-sm leading-relaxed text-white/52">
             Ваш человек уже создал приватное пространство US TWO и ждёт вас. Создайте аккаунт с
             логином и паролем — почта не нужна — и присоединитесь к паре.
           </p>
         </div>
 
-        <div className="glass space-y-4 rounded-[1.9rem] p-5 sm:p-6">
+        <div className="glass ring-gradient space-y-4 rounded-[2.05rem] p-5 sm:p-6">
           <CodeInput
             value={code}
             onChange={(value) => {
@@ -154,10 +160,7 @@ export function JoinPage() {
           />
 
           {joinError ? (
-            <p
-              role="alert"
-              className="rounded-xl border border-rose-400/20 bg-rose-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-rose-100"
-            >
+            <p role="alert" className="error-banner">
               {joinError}
             </p>
           ) : null}
@@ -166,6 +169,7 @@ export function JoinPage() {
             <Button
               size="lg"
               fullWidth
+              className="btn-brand ring-gradient"
               onClick={() => continueToAuth('register')}
               leftIcon={<UserPlus className="size-5" aria-hidden />}
               rightIcon={<ArrowRight className="size-4" aria-hidden />}
@@ -201,11 +205,11 @@ export function JoinPage() {
   if (coupleQuery.isError) {
     return (
       <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-4 py-10">
-        <div className="glass rounded-[1.9rem] p-6 text-center">
-          <span className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl border border-rose-300/20 bg-rose-500/12 text-rose-200">
+        <div className="glass ring-gradient rounded-[2.05rem] p-6 text-center">
+          <span className="mx-auto mb-4 flex size-14 items-center justify-center rounded-[1.25rem] border border-rose-300/20 bg-rose-500/12 text-rose-200">
             <AlertTriangle className="size-6" aria-hidden />
           </span>
-          <h1 className="text-lg font-bold text-white">Не удалось проверить приглашение</h1>
+          <h1 className="font-display text-[1.5rem] font-semibold text-white">Не удалось проверить приглашение</h1>
           <p className="mt-2 text-sm leading-relaxed text-white/55">
             {getErrorMessage(coupleQuery.error)}
           </p>
@@ -244,10 +248,10 @@ export function JoinPage() {
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-4 py-10 pt-[max(2rem,env(safe-area-inset-top))]">
       <div className="mb-6 text-center">
         <Logo className="justify-center" />
-        <h1 className="mt-7 font-display text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.02em] text-white">
+        <h1 className="mt-7 font-display text-[2.35rem] font-semibold leading-[1.06] tracking-[-0.025em] text-white">
           Остался один <span className="text-gradient-pink italic">шаг</span>
         </h1>
-        <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-white/52">
+        <p className="mx-auto mt-3.5 max-w-sm text-sm leading-relaxed text-white/52">
           Вы вошли как{' '}
           <span className="font-semibold text-white/80">
             {profile?.display_name ?? emailToLogin(session.user.email)}
@@ -257,10 +261,12 @@ export function JoinPage() {
         </p>
       </div>
 
-      <div className="glass space-y-4 rounded-[1.9rem] p-5 sm:p-6">
-        <div className="flex items-start gap-3 rounded-2xl border border-pink-300/18 bg-gradient-to-r from-violet-500/15 to-pink-500/12 px-4 py-3">
-          <HeartHandshake className="mt-0.5 size-5 shrink-0 text-pink-200" aria-hidden />
-          <p className="text-xs leading-relaxed text-white/60">
+      <div className="glass ring-gradient space-y-4 rounded-[2.05rem] p-5 sm:p-6">
+        <div className="surface-inset flex items-start gap-3 rounded-[1.3rem] px-4 py-3.5">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-[0.85rem] border border-white/10 bg-gradient-to-br from-violet-500/35 to-pink-500/30 text-pink-50">
+            <HeartHandshake className="size-4" aria-hidden />
+          </span>
+          <p className="pt-0.5 text-xs leading-relaxed text-white/60">
             После присоединения вы увидите общие желания пары. Личные записи партнёра останутся для вас
             закрытыми.
           </p>
@@ -277,10 +283,7 @@ export function JoinPage() {
         />
 
         {joinError ? (
-          <p
-            role="alert"
-            className="rounded-xl border border-rose-400/20 bg-rose-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-rose-100"
-          >
+          <p role="alert" className="error-banner">
             {joinError}
           </p>
         ) : null}
@@ -288,6 +291,7 @@ export function JoinPage() {
         <Button
           size="lg"
           fullWidth
+          className="btn-brand ring-gradient"
           onClick={() => void handleJoin()}
           loading={submitting}
           disabled={!valid}

@@ -131,20 +131,26 @@ export function AuthPage() {
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-4 pb-10 pt-[max(2rem,env(safe-area-inset-top))]">
       <div className="mb-7 text-center">
-        <Logo className="justify-center" />
-        <h1 className="mt-7 font-display text-[2.65rem] font-semibold leading-[1.04] tracking-[-0.025em] text-white">
+        <div className="relative mx-auto w-fit">
+          <span
+            className="absolute inset-0 -m-3 animate-glow rounded-[1.8rem] bg-gradient-to-br from-violet-500/45 to-pink-500/40 blur-2xl"
+            aria-hidden="true"
+          />
+          <Logo className="relative justify-center" />
+        </div>
+        <h1 className="mt-8 font-display text-[2.7rem] font-semibold leading-[1.02] tracking-[-0.025em] text-white">
           Мечтайте.
           <br />
           <span className="text-gradient-pink italic">Вдвоём.</span>
         </h1>
-        <p className="mx-auto mt-3.5 max-w-[19rem] text-sm leading-relaxed text-white/52">
+        <p className="mx-auto mt-4 max-w-[19rem] text-sm leading-relaxed text-white/52">
           Тихий уголок для ваших желаний, фантазий и планов — только для вас двоих.
         </p>
       </div>
 
       {pendingInvite ? (
-        <div className="mb-3.5 flex items-start gap-3 rounded-2xl border border-pink-300/20 bg-gradient-to-r from-violet-500/18 to-pink-500/14 px-4 py-3">
-          <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/8 text-pink-100">
+        <div className="ring-gradient mb-3.5 flex items-start gap-3 overflow-hidden rounded-[1.5rem] border border-pink-300/20 bg-gradient-to-br from-violet-500/[0.18] via-white/[0.03] to-pink-500/[0.14] px-4 py-3.5">
+          <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-[0.85rem] border border-white/12 bg-white/[0.07] text-pink-100">
             <HeartHandshake className="size-4" aria-hidden />
           </span>
           <div className="min-w-0 text-xs leading-relaxed text-white/70">
@@ -160,18 +166,18 @@ export function AuthPage() {
         </div>
       ) : null}
 
-      <div className="glass rounded-[1.9rem] p-5 sm:p-6">
-        <div className="mb-5 grid grid-cols-2 gap-1 rounded-2xl border border-white/8 bg-white/[0.04] p-1">
+      <div className="glass ring-gradient rounded-[2.1rem] p-5 sm:p-6">
+        <div className="surface-inset mb-5 grid grid-cols-2 gap-1 rounded-[1.3rem] p-1">
           {(['login', 'register'] as const).map((item) => (
             <button
               key={item}
               type="button"
               onClick={() => switchMode(item)}
               className={cn(
-                'pressable min-h-11 rounded-xl text-[13px] font-semibold transition',
+                'pressable min-h-11 rounded-[1rem] text-[13px] font-semibold transition-all duration-300',
                 mode === item
-                  ? 'bg-gradient-to-r from-violet-500/90 to-pink-500/90 text-white shadow-[0_10px_24px_-12px_rgba(236,72,153,0.9)]'
-                  : 'text-white/48 hover:bg-white/5 hover:text-white/80',
+                  ? 'btn-brand border border-white/15 text-white'
+                  : 'text-white/48 hover:bg-white/[0.05] hover:text-white/80',
               )}
             >
               {item === 'login' ? 'Вход' : 'Регистрация'}
@@ -180,8 +186,10 @@ export function AuthPage() {
         </div>
 
         <div className="mb-5">
-          <h2 className="text-xl font-bold tracking-[-0.02em] text-white">{title}</h2>
-          <p className="mt-1.5 text-[13px] leading-relaxed text-white/48">{subtitle}</p>
+          <h2 className="font-display text-[1.5rem] font-semibold leading-tight tracking-[-0.02em] text-white">
+            {title}
+          </h2>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-white/50">{subtitle}</p>
         </div>
 
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
@@ -204,7 +212,7 @@ export function AuthPage() {
                   placeholder="Имя или ник — его увидит партнёр"
                   autoComplete="given-name"
                   maxLength={60}
-                  className="glass-input min-h-12 pl-11 pr-4 text-base"
+                  className="glass-input min-h-[3.25rem] pl-11 pr-4 text-base"
                   enterKeyHint="next"
                 />
               </div>
@@ -239,7 +247,7 @@ export function AuthPage() {
                 autoCorrect="off"
                 spellCheck={false}
                 maxLength={LOGIN_MAX_LENGTH}
-                className="glass-input min-h-12 pl-11 pr-4 text-base"
+                className="glass-input min-h-[3.25rem] pl-11 pr-4 text-base"
                 enterKeyHint="next"
               />
             </div>
@@ -267,7 +275,7 @@ export function AuthPage() {
                 onChange={(event) => setPassword(event.target.value)}
                 placeholder={mode === 'register' ? 'Придумайте пароль' : 'Ваш пароль'}
                 autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
-                className="glass-input min-h-12 pl-11 pr-12 text-base"
+                className="glass-input min-h-[3.25rem] pl-11 pr-12 text-base"
                 enterKeyHint="go"
               />
               <button
@@ -286,15 +294,18 @@ export function AuthPage() {
           </div>
 
           {error ? (
-            <p
-              role="alert"
-              className="rounded-xl border border-rose-400/20 bg-rose-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-rose-100"
-            >
+            <p role="alert" className="error-banner">
               {error}
             </p>
           ) : null}
 
-          <Button type="submit" size="lg" fullWidth loading={submitting} className="mt-1">
+          <Button
+            type="submit"
+            size="lg"
+            fullWidth
+            loading={submitting}
+            className="btn-brand ring-gradient mt-1"
+          >
             {mode === 'login' ? 'Войти' : 'Создать аккаунт'}
           </Button>
         </form>
@@ -312,9 +323,11 @@ export function AuthPage() {
         )}
       </div>
 
-      <div className="mt-5 flex items-center justify-center gap-2 text-[11px] leading-relaxed text-white/32">
-        <ShieldCheck className="size-3.5 shrink-0" aria-hidden />
-        <span>Приватность на уровне базы данных: Supabase RLS</span>
+      <div className="mt-5 flex justify-center">
+        <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.06] bg-white/[0.03] px-3.5 py-2 text-[11px] leading-none text-white/38">
+          <ShieldCheck className="size-3.5 shrink-0 text-pink-200/60" aria-hidden />
+          Приватность на уровне базы данных: Supabase RLS
+        </span>
       </div>
     </div>
   );

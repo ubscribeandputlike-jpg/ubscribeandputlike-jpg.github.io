@@ -123,17 +123,17 @@ export function ResetPasswordPage() {
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-4 py-10">
       <div className="mb-6 text-center">
         <Logo className="justify-center" />
-        <h1 className="mt-7 font-display text-[2.2rem] font-semibold leading-tight tracking-[-0.02em] text-white">
+        <h1 className="mt-7 font-display text-[2.35rem] font-semibold leading-[1.06] tracking-[-0.025em] text-white">
           Новый <span className="text-gradient-pink italic">пароль</span>
         </h1>
-        <p className="mx-auto mt-2.5 max-w-xs text-sm leading-relaxed text-white/52">
+        <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-white/52">
           Придумайте пароль, который вы ещё не использовали в US TWO.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate className="glass space-y-4 rounded-[1.9rem] p-5 sm:p-6">
+      <form onSubmit={handleSubmit} noValidate className="glass ring-gradient space-y-4 rounded-[2.05rem] p-5 sm:p-6">
         <div>
-          <label htmlFor="new-password" className="mb-2 block text-[13px] font-semibold text-white/80">
+          <label htmlFor="new-password" className="mb-2 block text-[13px] font-semibold text-white/82">
             Новый пароль
           </label>
           <div className="relative">
@@ -148,7 +148,7 @@ export function ResetPasswordPage() {
               onChange={(event) => setPassword(event.target.value)}
               placeholder="Минимум 6 символов"
               autoComplete="new-password"
-              className="glass-input min-h-12 pl-11 pr-12 text-base"
+              className="glass-input min-h-[3.25rem] pl-11 pr-12 text-base"
               enterKeyHint="next"
             />
             <button
@@ -163,7 +163,7 @@ export function ResetPasswordPage() {
         </div>
 
         <div>
-          <label htmlFor="confirm-password" className="mb-2 block text-[13px] font-semibold text-white/80">
+          <label htmlFor="confirm-password" className="mb-2 block text-[13px] font-semibold text-white/82">
             Повторите пароль
           </label>
           <div className="relative">
@@ -178,17 +178,14 @@ export function ResetPasswordPage() {
               onChange={(event) => setConfirm(event.target.value)}
               placeholder="Ещё раз"
               autoComplete="new-password"
-              className="glass-input min-h-12 pl-11 pr-4 text-base"
+              className="glass-input min-h-[3.25rem] pl-11 pr-4 text-base"
               enterKeyHint="go"
             />
           </div>
         </div>
 
         {error ? (
-          <p
-            role="alert"
-            className="rounded-xl border border-rose-400/20 bg-rose-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-rose-100"
-          >
+          <p role="alert" className="error-banner">
             {error}
           </p>
         ) : null}
@@ -197,6 +194,7 @@ export function ResetPasswordPage() {
           type="submit"
           size="lg"
           fullWidth
+          className="btn-brand ring-gradient"
           loading={submitting}
           leftIcon={<Check className="size-4" aria-hidden />}
         >

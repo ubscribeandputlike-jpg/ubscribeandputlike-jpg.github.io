@@ -2,7 +2,6 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import {
-  AlertTriangle,
   CalendarDays,
   Check,
   ExternalLink,
@@ -11,7 +10,6 @@ import {
   Lock,
   MessageCircle,
   Pencil,
-  RefreshCw,
   Send,
   Share2,
   Sparkles,
@@ -40,6 +38,7 @@ import { PriorityBadge, StatusBadge, VisibilityBadge } from '../components/ui/Ba
 import { Button } from '../components/ui/Button';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import { EmptyState } from '../components/ui/EmptyState';
+import { ErrorState } from '../components/ui/ErrorState';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Skeleton } from '../components/ui/Skeleton';
 import { Spinner } from '../components/ui/Spinner';
@@ -47,11 +46,15 @@ import { Spinner } from '../components/ui/Spinner';
 function DetailSkeleton() {
   return (
     <div className="space-y-4" role="status" aria-label="Загружаем желание">
-      <Skeleton className="h-8 w-1/2" />
-      <Skeleton className="h-56 w-full rounded-[1.75rem]" />
-      <Skeleton className="h-6 w-3/4" />
-      <Skeleton className="h-4 w-1/3" />
+      <Skeleton className="h-8 w-1/2 rounded-xl" />
+      <Skeleton className="aspect-[4/3] w-full rounded-[2rem] sm:aspect-[16/10]" />
+      <div className="space-y-2.5">
+        <Skeleton className="h-6 w-20 rounded-full" />
+        <Skeleton className="h-8 w-3/4 rounded-xl" />
+        <Skeleton className="h-4 w-1/3 rounded-full" />
+      </div>
       <Skeleton className="h-36 w-full rounded-[1.75rem]" />
+      <Skeleton className="h-48 w-full rounded-[1.75rem]" />
     </div>
   );
 }
@@ -116,24 +119,11 @@ export function WishDetailPage() {
       return (
         <div>
           <PageHeader title="Желание" onBack={goBack} />
-          <div className="glass-soft rounded-[1.75rem] p-5 text-center">
-            <span className="mx-auto mb-3 flex size-12 items-center justify-center rounded-2xl border border-amber-300/20 bg-amber-500/12 text-amber-200">
-              <AlertTriangle className="size-5" aria-hidden />
-            </span>
-            <p className="text-sm font-semibold text-white">Не удалось загрузить желание</p>
-            <p className="mt-1.5 text-xs leading-relaxed text-white/50">
-              {getErrorMessage(wishesQuery.error)}
-            </p>
-            <Button
-              variant="secondary"
-              size="sm"
-              className="mt-4"
-              onClick={() => void wishesQuery.refetch()}
-              leftIcon={<RefreshCw className="size-4" aria-hidden />}
-            >
-              Повторить
-            </Button>
-          </div>
+          <ErrorState
+            title="Не удалось загрузить желание"
+            description={getErrorMessage(wishesQuery.error)}
+            onRetry={() => void wishesQuery.refetch()}
+          />
         </div>
       );
     }
@@ -336,32 +326,32 @@ export function WishDetailPage() {
           <PriorityBadge priority={wish.priority} />
         </div>
 
-        <h2 className="mt-2.5 break-words font-display text-[1.75rem] font-semibold leading-[1.16] tracking-[-0.02em] text-white">
+        <h2 className="mt-3 break-words font-display text-[2rem] font-semibold leading-[1.12] tracking-[-0.025em] text-white">
           {wish.title}
         </h2>
 
-        <div className="mt-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+        <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
           <Avatar
             emoji={wish.author?.avatar_emoji}
             color={wish.author?.avatar_color}
             size="sm"
           />
-          <span className="text-[13px] font-semibold text-white/80">
+          <span className="text-[13px] font-semibold text-white/85">
             {wish.author?.display_name ?? 'Участник'}
-            {isAuthor ? <span className="ml-1.5 text-[11px] font-medium text-pink-200/60">это ты</span> : null}
+            {isAuthor ? (
+              <span className="ml-1.5 rounded-full bg-pink-500/[0.16] px-1.5 py-0.5 text-[10px] font-bold text-pink-100/80">
+                это ты
+              </span>
+            ) : null}
           </span>
-          <span className="text-white/20" aria-hidden="true">
-            ·
-          </span>
+          <span className="size-1 rounded-full bg-white/20" aria-hidden="true" />
           <span className="inline-flex items-center gap-1.5 text-xs text-white/42">
             <CalendarDays className="size-3.5" aria-hidden />
             {formatRelative(wish.created_at)}
           </span>
           {wish.updated_at !== wish.created_at ? (
             <>
-              <span className="text-white/20" aria-hidden="true">
-                ·
-              </span>
+              <span className="size-1 rounded-full bg-white/20" aria-hidden="true" />
               <span className="text-xs text-white/32">обновлено {formatRelative(wish.updated_at)}</span>
             </>
           ) : null}
@@ -369,10 +359,12 @@ export function WishDetailPage() {
       </section>
 
       {isAuthor && wish.visibility === 'personal' ? (
-        <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-white/10 bg-gradient-to-r from-slate-500/15 to-violet-500/15 px-4 py-3.5 min-[420px]:flex-row min-[420px]:items-center">
-          <div className="flex min-w-0 flex-1 items-start gap-2.5">
-            <Lock className="mt-0.5 size-4 shrink-0 text-pink-100" aria-hidden />
-            <p className="text-xs leading-relaxed text-white/60">
+        <div className="ring-gradient mt-4 flex flex-col gap-3 overflow-hidden rounded-[1.5rem] border border-white/10 bg-gradient-to-br from-violet-500/[0.16] via-white/[0.03] to-pink-500/[0.1] px-4 py-3.5 min-[420px]:flex-row min-[420px]:items-center">
+          <div className="flex min-w-0 flex-1 items-start gap-3">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-[0.85rem] border border-white/10 bg-white/[0.06] text-pink-100">
+              <Lock className="size-4" aria-hidden />
+            </span>
+            <p className="pt-0.5 text-xs leading-relaxed text-white/62">
               <span className="font-semibold text-white">Личное желание.</span> {partnerName} его не
               видит. Откройте, когда будете готовы поделиться.
             </p>
@@ -380,7 +372,7 @@ export function WishDetailPage() {
           <Button
             variant="secondary"
             size="sm"
-            className="shrink-0"
+            className="min-h-10 shrink-0"
             onClick={() => setShareOpen(true)}
             leftIcon={<Share2 className="size-4" aria-hidden />}
           >
@@ -392,8 +384,8 @@ export function WishDetailPage() {
       <div className="mt-4 space-y-3.5">
         {wish.description ? (
           <section className="glass rounded-[1.75rem] p-4">
-            <h3 className="text-sm font-bold text-white">Описание</h3>
-            <p className="mt-2 whitespace-pre-line break-words text-sm leading-relaxed text-white/70">
+            <h3 className="section-label">Описание</h3>
+            <p className="mt-2.5 whitespace-pre-line break-words text-sm leading-relaxed text-white/72">
               {wish.description}
             </p>
           </section>
@@ -401,8 +393,8 @@ export function WishDetailPage() {
 
         {/* Статус */}
         <section className="glass rounded-[1.75rem] p-4">
-          <div className="mb-3 flex items-center justify-between gap-2">
-            <h3 className="text-sm font-bold text-white">Статус</h3>
+          <div className="mb-3.5 flex items-center justify-between gap-2">
+            <h3 className="section-label">Статус</h3>
             <StatusBadge status={wish.status} />
           </div>
           <div className="grid grid-cols-2 gap-2 min-[420px]:grid-cols-3">
@@ -417,10 +409,10 @@ export function WishDetailPage() {
                   disabled={!canChangeStatus || statusPending !== null}
                   onClick={() => void handleStatus(option.value)}
                   className={cn(
-                    'pressable flex min-h-11 items-center justify-center gap-1.5 rounded-2xl border px-2.5 text-[13px] font-semibold transition disabled:cursor-not-allowed',
+                    'pressable flex min-h-11 items-center justify-center gap-1.5 rounded-[1rem] border px-2.5 text-[13px] font-semibold transition disabled:cursor-not-allowed',
                     active
-                      ? 'border-white/20 bg-gradient-to-r from-violet-500 via-fuchsia-500 to-pink-500 text-white shadow-[0_14px_32px_-16px_rgba(236,72,153,0.95)]'
-                      : 'border-white/10 bg-white/[0.045] text-white/65 hover:bg-white/10 hover:text-white',
+                      ? 'btn-brand border-white/20 text-white'
+                      : 'surface-inset text-white/65 hover:bg-white/[0.07] hover:text-white',
                     !canChangeStatus && 'opacity-55',
                     statusPending !== null && !active && !pending && 'opacity-45',
                   )}
@@ -440,12 +432,14 @@ export function WishDetailPage() {
               );
             })}
           </div>
-          <p className="mt-3 text-xs leading-relaxed text-white/45">
+          <p className="mt-3.5 text-xs leading-relaxed text-white/45">
             {statusHint}
-            {!isAuthor && wish.visibility === 'shared' ? ' Статус общего желания могут менять оба.' : ''}
+            {!isAuthor && wish.visibility === 'shared'
+              ? '. Статус общего желания могут менять оба.'
+              : '.'}
           </p>
           {wish.status === 'done' && wish.completed_at ? (
-            <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-300/20 bg-emerald-500/12 px-3 py-1 text-[11px] font-semibold text-emerald-100">
+            <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-300/20 bg-emerald-500/[0.14] px-3 py-1.5 text-[11px] font-bold leading-none text-emerald-50">
               <Sparkles className="size-3.5" aria-hidden />
               Сбылось {formatDate(wish.completed_at)}
             </p>
@@ -455,17 +449,17 @@ export function WishDetailPage() {
         {/* Ссылки */}
         {wish.links.length > 0 ? (
           <section className="glass rounded-[1.75rem] p-4">
-            <h3 className="text-sm font-bold text-white">Ссылки</h3>
-            <div className="mt-3 space-y-2.5">
+            <h3 className="section-label">Ссылки</h3>
+            <div className="mt-3.5 space-y-2.5">
               {wish.links.map((link) => (
                 <a
                   key={link.id}
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="pressable flex items-center gap-3 rounded-2xl border border-white/8 bg-white/[0.04] px-3.5 py-3 transition hover:border-white/14 hover:bg-white/[0.08]"
+                  className="surface-inset pressable flex items-center gap-3 rounded-[1.2rem] px-3.5 py-3 transition hover:border-white/16 hover:bg-white/[0.07]"
                 >
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.06] text-pink-100">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-[0.8rem] border border-white/10 bg-gradient-to-br from-violet-500/35 to-pink-500/30 text-pink-50">
                     <Link2 className="size-4" aria-hidden />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -486,7 +480,7 @@ export function WishDetailPage() {
         {/* Реакции */}
         <section className="glass rounded-[1.75rem] p-4">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-sm font-bold text-white">Реакции</h3>
+            <h3 className="section-label">Реакции</h3>
             {wish.reactions.length > 0 ? (
               <span className="text-[11px] font-medium text-white/40">
                 {wish.reactions.length}{' '}
@@ -494,7 +488,7 @@ export function WishDetailPage() {
               </span>
             ) : null}
           </div>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3.5 flex flex-wrap gap-2">
             {reactionGroups.map((group) => (
               <button
                 key={group.emoji}
@@ -504,10 +498,10 @@ export function WishDetailPage() {
                 disabled={reactionPending !== null}
                 onClick={() => void handleReaction(group.emoji)}
                 className={cn(
-                  'pressable inline-flex min-h-11 items-center gap-1.5 rounded-2xl border px-3 text-lg leading-none transition disabled:cursor-not-allowed',
+                  'pressable inline-flex min-h-11 items-center gap-2 rounded-[1.15rem] border px-3.5 text-xl leading-none transition disabled:cursor-not-allowed',
                   group.mine
-                    ? 'border-pink-300/40 bg-gradient-to-r from-violet-500/35 to-pink-500/35 text-white shadow-[0_10px_26px_-14px_rgba(236,72,153,0.9)]'
-                    : 'border-white/8 bg-white/[0.045] hover:border-white/16 hover:bg-white/10',
+                    ? 'border-pink-300/40 bg-gradient-to-r from-violet-500/40 to-pink-500/40 text-white shadow-[0_12px_26px_-14px_rgba(244,63,142,0.9)]'
+                    : 'surface-inset hover:border-white/16 hover:bg-white/[0.08]',
                   reactionPending !== null && reactionPending !== group.emoji && 'opacity-50',
                 )}
               >
@@ -531,28 +525,30 @@ export function WishDetailPage() {
 
         {/* Комментарии */}
         <section className="glass rounded-[1.75rem] p-4">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-white">
+          <h3 className="section-label flex items-center gap-2">
             <MessageCircle className="size-4 text-pink-200" aria-hidden />
             Комментарии
             {wish.comments.length > 0 ? (
-              <span className="font-medium text-white/40">· {wish.comments.length}</span>
+              <span className="rounded-full bg-white/[0.07] px-2 py-0.5 text-[10px] font-bold tracking-normal text-white/55">
+                {wish.comments.length}
+              </span>
             ) : null}
           </h3>
 
           {wish.comments.length === 0 ? (
-            <p className="mt-3 rounded-2xl border border-dashed border-white/10 px-4 py-4 text-center text-xs leading-relaxed text-white/45">
+            <p className="mt-3.5 rounded-[1.15rem] border border-dashed border-white/10 bg-white/[0.015] px-4 py-4 text-center text-xs leading-relaxed text-white/45">
               {wish.visibility === 'shared'
                 ? 'Комментариев пока нет — напишите первым(ой), партнёр получит уведомление.'
                 : 'Здесь можно оставить заметку — её видите только вы.'}
             </p>
           ) : (
-            <ul className="mt-3 space-y-2.5">
+            <ul className="mt-3.5 space-y-2.5">
               {wish.comments.map((comment) => {
                 const mine = comment.author_id === user?.id;
                 return (
                   <li
                     key={comment.id}
-                    className="flex items-start gap-3 rounded-2xl border border-white/6 bg-white/[0.03] p-3"
+                    className="surface-inset flex items-start gap-3 rounded-[1.2rem] p-3"
                   >
                     <Avatar
                       emoji={comment.author?.avatar_emoji}
@@ -564,7 +560,7 @@ export function WishDetailPage() {
                         <p className="min-w-0 truncate text-[13px] font-bold text-white">
                           {comment.author?.display_name ?? 'Участник'}
                           {mine ? (
-                            <span className="ml-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-pink-200/60">
+                            <span className="ml-1.5 rounded-full bg-pink-500/[0.16] px-1.5 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.1em] text-pink-100/80">
                               ты
                             </span>
                           ) : null}
@@ -576,7 +572,7 @@ export function WishDetailPage() {
                           {formatRelative(comment.created_at)}
                         </span>
                       </div>
-                      <p className="mt-1 whitespace-pre-line break-words text-[13px] leading-relaxed text-white/70">
+                      <p className="mt-1.5 whitespace-pre-line break-words text-[13px] leading-relaxed text-white/72">
                         {comment.body}
                       </p>
                     </div>
@@ -585,7 +581,7 @@ export function WishDetailPage() {
                         type="button"
                         onClick={() => setDeleteCommentTarget(comment)}
                         aria-label="Удалить комментарий"
-                        className="pressable -mr-1 -mt-1 flex size-9 shrink-0 items-center justify-center rounded-xl text-white/35 transition hover:bg-rose-500/12 hover:text-rose-200"
+                        className="pressable -mr-1 -mt-1 flex size-9 shrink-0 items-center justify-center rounded-full text-white/35 transition hover:bg-rose-500/[0.14] hover:text-rose-200"
                       >
                         <Trash2 className="size-4" aria-hidden />
                       </button>
@@ -614,26 +610,26 @@ export function WishDetailPage() {
                   ? 'Напишите комментарий партнёру…'
                   : 'Заметка к личному желанию…'
               }
-              className="glass-input min-h-[5.5rem] resize-y px-4 py-3 text-base sm:text-sm"
+              className="glass-input min-h-[5.75rem] resize-y px-4 py-3 text-base leading-relaxed"
               disabled={commentSending}
             />
-            <div className="mt-2 flex items-center justify-between gap-2">
-              <span className="text-[11px] text-white/35">{commentBody.length} / 2000</span>
+            <div className="mt-2.5 flex items-center justify-between gap-2">
+              <span className="text-[11px] tabular-nums text-white/35">
+                {commentBody.length} / 2000
+              </span>
               <Button
                 type="submit"
                 size="sm"
                 loading={commentSending}
                 disabled={!commentBody.trim()}
                 leftIcon={<Send className="size-4" aria-hidden />}
+                className="btn-brand ring-gradient min-h-10 px-4"
               >
                 Отправить
               </Button>
             </div>
             {commentError ? (
-              <p
-                role="alert"
-                className="mt-2 rounded-xl border border-rose-400/20 bg-rose-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-rose-100"
-              >
+              <p role="alert" className="error-banner mt-2.5">
                 {commentError}
               </p>
             ) : null}

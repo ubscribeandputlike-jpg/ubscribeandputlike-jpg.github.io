@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { Check, Copy, RefreshCw, Send, UserPlus } from 'lucide-react';
+import { Check, Copy, Heart, RefreshCw, Send, UserPlus } from 'lucide-react';
 import type { Couple } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -110,17 +110,26 @@ export function InviteCard({ couple, className }: InviteCardProps) {
     <>
       <section
         className={cn(
-          'relative overflow-hidden rounded-[1.75rem] border border-pink-300/18 bg-gradient-to-br from-violet-600/25 via-fuchsia-600/12 to-pink-500/15 p-4 shadow-[0_24px_60px_-32px_rgba(236,72,153,0.65)] backdrop-blur-xl',
+          'ring-gradient relative overflow-hidden rounded-[2rem] border border-pink-200/[0.14] bg-[#160b2c]/80 p-4 shadow-[0_32px_70px_-36px_rgba(244,63,142,0.55)] backdrop-blur-2xl sm:p-5',
           className,
         )}
       >
-        <div className="pointer-events-none absolute -right-10 -top-12 size-36 rounded-full bg-pink-500/25 blur-3xl" aria-hidden="true" />
-        <div className="relative flex items-start gap-3">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-pink-100">
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_85%_at_0%_0%,rgba(124,58,237,0.46),transparent_58%),radial-gradient(80%_75%_at_100%_0%,rgba(244,63,142,0.28),transparent_60%)]"
+          aria-hidden="true"
+        />
+        <Heart
+          className="pointer-events-none absolute -bottom-10 -right-6 size-40 -rotate-12 text-white/[0.045]"
+          strokeWidth={1}
+          aria-hidden="true"
+        />
+
+        <div className="relative flex items-start gap-3.5">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-[1.05rem] border border-white/20 bg-gradient-to-br from-violet-500/80 via-fuchsia-500/75 to-pink-500/80 text-white shadow-[0_14px_28px_-14px_rgba(244,63,142,0.85)]">
             <UserPlus className="size-5" aria-hidden />
           </span>
-          <div className="min-w-0 flex-1">
-            <h2 className="text-[15px] font-bold tracking-[-0.01em] text-white">
+          <div className="min-w-0 flex-1 pt-0.5">
+            <h2 className="text-[16px] font-bold tracking-[-0.015em] text-white">
               Пригласите вторую половинку
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-white/55">
@@ -130,28 +139,42 @@ export function InviteCard({ couple, className }: InviteCardProps) {
           </div>
         </div>
 
-        <div className="relative mt-4 flex items-center justify-between gap-3 rounded-2xl border border-dashed border-white/18 bg-black/20 px-4 py-3">
+        <div className="relative mt-4 flex items-center justify-between gap-3 rounded-[1.4rem] border border-dashed border-white/20 bg-black/25 px-4 py-3.5">
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">Код пары</p>
-            <p className="mt-1 font-mono text-2xl font-bold tracking-[0.24em] text-white" aria-label={`Код приглашения ${couple.invite_code}`}>
+            <p className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-pink-100/50">
+              <span
+                className="size-1.5 rounded-full bg-gradient-to-r from-violet-300 to-pink-300 shadow-[0_0_8px_rgba(249,168,212,0.8)]"
+                aria-hidden="true"
+              />
+              Код пары
+            </p>
+            <p
+              className="mt-2 whitespace-nowrap font-mono text-[1.45rem] font-bold leading-none tracking-[0.14em] text-white min-[360px]:text-[1.65rem] min-[360px]:tracking-[0.18em] sm:text-[1.9rem] sm:tracking-[0.22em]"
+              aria-label={`Код приглашения ${couple.invite_code}`}
+            >
               {couple.invite_code}
             </p>
           </div>
           <button
             type="button"
             onClick={copyCode}
-            className="pressable flex size-11 shrink-0 items-center justify-center rounded-2xl border border-white/12 bg-white/8 text-white/80 transition hover:bg-white/14 hover:text-white"
+            className={cn(
+              'pressable flex size-11 shrink-0 items-center justify-center rounded-[1.05rem] border transition',
+              copied === 'code'
+                ? 'border-emerald-300/25 bg-emerald-500/[0.16] text-emerald-200'
+                : 'border-white/12 bg-white/[0.07] text-white/80 hover:bg-white/[0.12] hover:text-white',
+            )}
             aria-label="Скопировать код приглашения"
           >
             {copied === 'code' ? (
-              <Check className="size-5 text-emerald-300" aria-hidden />
+              <Check className="size-5" aria-hidden />
             ) : (
               <Copy className="size-5" aria-hidden />
             )}
           </button>
         </div>
 
-        <div className="relative mt-3 flex flex-col gap-2 min-[390px]:flex-row">
+        <div className="relative mt-3 flex flex-col gap-2 min-[430px]:flex-row">
           <Button
             variant="secondary"
             size="sm"
@@ -163,7 +186,7 @@ export function InviteCard({ couple, className }: InviteCardProps) {
                 <Copy className="size-4" aria-hidden />
               )
             }
-            className="min-h-11 flex-1"
+            className="min-h-11 flex-1 whitespace-nowrap"
           >
             {copied === 'link' ? 'Скопировано' : 'Копировать ссылку'}
           </Button>
@@ -171,7 +194,7 @@ export function InviteCard({ couple, className }: InviteCardProps) {
             size="sm"
             onClick={shareInvite}
             leftIcon={<Send className="size-4" aria-hidden />}
-            className="min-h-11 flex-1"
+            className="btn-brand ring-gradient min-h-11 flex-1 whitespace-nowrap"
           >
             Поделиться
           </Button>
@@ -184,7 +207,7 @@ export function InviteCard({ couple, className }: InviteCardProps) {
           <button
             type="button"
             onClick={() => setConfirmRegenerate(true)}
-            className="pressable inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-xl px-2.5 text-[11px] font-medium text-white/45 transition hover:bg-white/8 hover:text-white/80"
+            className="pressable inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[11px] font-semibold text-white/45 transition hover:bg-white/[0.07] hover:text-white/80"
           >
             <RefreshCw className="size-3.5" aria-hidden />
             Новый код

@@ -142,7 +142,10 @@ export function OnboardingPage() {
 
       <div className="mt-8 text-center">
         <div className="relative mx-auto w-fit">
-          <span className="absolute inset-0 rounded-[1.6rem] bg-pink-500/30 blur-2xl" aria-hidden="true" />
+          <span
+            className="absolute -inset-2 animate-glow rounded-[1.9rem] bg-gradient-to-br from-violet-500/50 to-pink-500/45 blur-2xl"
+            aria-hidden="true"
+          />
           <Avatar
             emoji={profile.avatar_emoji}
             color={profile.avatar_color}
@@ -150,22 +153,28 @@ export function OnboardingPage() {
             className="relative"
           />
         </div>
-        <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.22em] text-pink-200/55">
+        <p className="eyebrow mt-5 flex items-center justify-center gap-2">
+          <span
+            className="size-1.5 rounded-full bg-gradient-to-r from-violet-400 to-pink-400 shadow-[0_0_10px_rgba(244,63,142,0.85)]"
+            aria-hidden="true"
+          />
           Добро пожаловать в US TWO
         </p>
-        <h1 className="mt-2 font-display text-[2.3rem] font-semibold leading-[1.08] tracking-[-0.02em] text-white">
+        <h1 className="mt-2.5 font-display text-[2.4rem] font-semibold leading-[1.06] tracking-[-0.025em] text-white">
           Привет, <span className="text-gradient-pink italic">{profile.display_name}</span>
         </h1>
-        <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-white/52">
+        <p className="mx-auto mt-3.5 max-w-sm text-sm leading-relaxed text-white/52">
           Здесь начинается ваша общая история желаний. Создайте пару и пригласите партнёра — или
           присоединитесь по коду, который вам прислали.
         </p>
       </div>
 
       {pendingInvite ? (
-        <div className="mt-6 flex items-start gap-3 rounded-2xl border border-pink-300/20 bg-gradient-to-r from-violet-500/18 to-pink-500/14 px-4 py-3">
-          <HeartHandshake className="mt-0.5 size-5 shrink-0 text-pink-200" aria-hidden />
-          <p className="text-xs leading-relaxed text-white/65">
+        <div className="ring-gradient mt-6 flex items-start gap-3 overflow-hidden rounded-[1.5rem] border border-pink-300/20 bg-gradient-to-br from-violet-500/[0.18] via-white/[0.03] to-pink-500/[0.14] px-4 py-3.5">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-[0.85rem] border border-white/12 bg-white/[0.07] text-pink-100">
+            <HeartHandshake className="size-4" aria-hidden />
+          </span>
+          <p className="pt-0.5 text-xs leading-relaxed text-white/65">
             Вас приглашают в пару по коду{' '}
             <span className="font-mono font-bold tracking-[0.16em] text-pink-100">{pendingInvite}</span>.
             Он уже подставлен в форму ниже — осталось нажать «Присоединиться».
@@ -175,10 +184,10 @@ export function OnboardingPage() {
 
       <div className="mt-6 space-y-4">
         {/* Создать пару */}
-        <form onSubmit={handleCreate} noValidate className="glass rounded-[1.9rem] p-5">
+        <form onSubmit={handleCreate} noValidate className="glass ring-gradient rounded-[2.05rem] p-5">
           <div className="flex items-start gap-3.5">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-white/18 bg-gradient-to-br from-violet-500 to-pink-500 text-white shadow-[0_16px_36px_-16px_rgba(236,72,153,0.9)]">
-              <Plus className="size-6" strokeWidth={2.3} aria-hidden />
+            <span className="btn-brand flex size-12 shrink-0 items-center justify-center rounded-[1.15rem] border border-white/20 text-white">
+              <Plus className="size-6" strokeWidth={2.4} aria-hidden />
             </span>
             <div className="min-w-0 pt-0.5">
               <h2 className="text-base font-bold tracking-[-0.01em] text-white">Создать нашу пару</h2>
@@ -189,7 +198,7 @@ export function OnboardingPage() {
           </div>
 
           <div className="mt-4">
-            <label htmlFor="couple-name" className="mb-2 block text-[13px] font-semibold text-white/80">
+            <label htmlFor="couple-name" className="mb-2 block text-[13px] font-semibold text-white/82">
               Название пары
             </label>
             <input
@@ -199,17 +208,14 @@ export function OnboardingPage() {
               onChange={(event) => setCoupleName(event.target.value)}
               maxLength={80}
               placeholder="Наша история"
-              className="glass-input min-h-12 px-4 text-base"
+              className="glass-input min-h-[3.25rem] px-4 text-base font-medium"
               autoComplete="off"
               disabled={busy !== null}
             />
           </div>
 
           {createError ? (
-            <p
-              role="alert"
-              className="mt-3 rounded-xl border border-rose-400/20 bg-rose-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-rose-100"
-            >
+            <p role="alert" className="error-banner mt-3">
               {createError}
             </p>
           ) : null}
@@ -220,7 +226,7 @@ export function OnboardingPage() {
             size="lg"
             loading={busy === 'create'}
             disabled={busy !== null}
-            className="mt-4"
+            className="btn-brand ring-gradient mt-4"
             leftIcon={<Sparkles className="size-[18px]" aria-hidden />}
           >
             Создать нашу пару
@@ -234,9 +240,9 @@ export function OnboardingPage() {
         </div>
 
         {/* Присоединиться */}
-        <form onSubmit={handleJoin} noValidate className="glass rounded-[1.9rem] p-5">
+        <form onSubmit={handleJoin} noValidate className="glass ring-gradient rounded-[2.05rem] p-5">
           <div className="flex items-start gap-3.5">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/8 text-pink-100">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-[1.15rem] border border-white/12 bg-gradient-to-br from-violet-500/[0.28] to-pink-500/[0.22] text-pink-50">
               <KeyRound className="size-6" strokeWidth={1.9} aria-hidden />
             </span>
             <div className="min-w-0 pt-0.5">
@@ -248,7 +254,7 @@ export function OnboardingPage() {
           </div>
 
           <div className="mt-4">
-            <label htmlFor="onboarding-code" className="mb-2 block text-[13px] font-semibold text-white/80">
+            <label htmlFor="onboarding-code" className="mb-2 block text-[13px] font-semibold text-white/82">
               Код приглашения
             </label>
             <input
@@ -271,10 +277,7 @@ export function OnboardingPage() {
           </div>
 
           {joinError ? (
-            <p
-              role="alert"
-              className="mt-3 rounded-xl border border-rose-400/20 bg-rose-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-rose-100"
-            >
+            <p role="alert" className="error-banner mt-3">
               {joinError}
             </p>
           ) : null}

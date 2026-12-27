@@ -40,9 +40,15 @@ const TONE_ICON = {
 } as const;
 
 const TONE_CLASS = {
-  success: 'text-emerald-300 bg-emerald-400/15 border-emerald-300/20',
-  error: 'text-rose-300 bg-rose-400/15 border-rose-300/20',
-  info: 'text-violet-200 bg-violet-400/15 border-violet-300/20',
+  success: 'border-emerald-300/25 bg-emerald-400/15 text-emerald-200',
+  error: 'border-rose-300/25 bg-rose-400/15 text-rose-200',
+  info: 'border-violet-300/25 bg-violet-400/15 text-violet-100',
+} as const;
+
+const TONE_BAR = {
+  success: 'from-emerald-300 via-teal-300 to-emerald-200',
+  error: 'from-rose-400 via-pink-400 to-rose-300',
+  info: 'from-violet-400 via-fuchsia-400 to-pink-300',
 } as const;
 
 export function ToastProvider({ children }: { children: ReactNode }) {
@@ -91,7 +97,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {typeof document !== 'undefined'
         ? createPortal(
             <div
-              className="pointer-events-none fixed inset-x-0 top-0 z-[140] flex flex-col items-center gap-2 px-4 pt-[max(0.9rem,env(safe-area-inset-top))]"
+              className="pointer-events-none fixed inset-x-0 top-0 z-[140] flex flex-col items-center gap-2.5 px-4 pt-[max(0.9rem,env(safe-area-inset-top))]"
               aria-live="polite"
               aria-atomic="false"
             >
@@ -101,30 +107,46 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   <div
                     key={toast.id}
                     role={toast.tone === 'error' ? 'alert' : 'status'}
-                    className="glass-strong pointer-events-auto flex w-full max-w-sm animate-toast items-start gap-3 rounded-2xl px-3.5 py-3"
+                    className="glass-strong ring-gradient pointer-events-auto relative flex w-full max-w-sm animate-toast items-start gap-3 overflow-hidden rounded-[1.4rem] py-3 pl-3.5 pr-2"
                   >
                     <span
                       className={cn(
-                        'mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl border',
+                        'mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-[0.85rem] border shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]',
                         TONE_CLASS[toast.tone],
                       )}
                     >
-                      <Icon className="size-4" aria-hidden />
+                      <Icon className="size-[18px]" aria-hidden />
                     </span>
                     <div className="min-w-0 flex-1 pt-0.5">
-                      <p className="text-sm font-semibold leading-snug text-white">{toast.title}</p>
+                      <p className="text-sm font-bold leading-snug tracking-[-0.01em] text-white">
+                        {toast.title}
+                      </p>
                       {toast.description ? (
-                        <p className="mt-0.5 text-xs leading-relaxed text-white/60">{toast.description}</p>
+                        <p className="mt-0.5 text-xs leading-relaxed text-white/60">
+                          {toast.description}
+                        </p>
                       ) : null}
                     </div>
                     <button
                       type="button"
                       onClick={() => dismissToast(toast.id)}
-                      className="-mr-1 -mt-1 flex size-9 shrink-0 items-center justify-center rounded-xl text-white/45 transition hover:bg-white/8 hover:text-white"
+                      className="pressable -mr-0.5 flex size-9 shrink-0 items-center justify-center rounded-full text-white/45 transition hover:bg-white/[0.08] hover:text-white"
                       aria-label="Закрыть уведомление"
                     >
                       <X className="size-4" aria-hidden />
                     </button>
+                    <span
+                      className="pointer-events-none absolute inset-x-4 bottom-0 h-[2px] overflow-hidden rounded-full bg-white/[0.05]"
+                      aria-hidden="true"
+                    >
+                      <span
+                        className={cn(
+                          'block h-full origin-left animate-toast-progress rounded-full bg-gradient-to-r',
+                          TONE_BAR[toast.tone],
+                        )}
+                        style={{ animationDuration: `${toast.duration}ms` }}
+                      />
+                    </span>
                   </div>
                 );
               })}

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import { Inbox, Lock, Pencil, Plus, RefreshCw, Sparkles, Users } from 'lucide-react';
+import { Inbox, Lock, Pencil, Plus, Sparkles, Users } from 'lucide-react';
 import { useAppData, useAppShell } from '../hooks/useAppData';
 import { coupleQueryKey } from '../hooks/useCouple';
 import { wishesQueryKey } from '../hooks/useWishes';
@@ -10,7 +10,9 @@ import { pluralize } from '../lib/utils';
 import { CategoryFormModal } from '../components/CategoryFormModal';
 import { WishCard } from '../components/WishCard';
 import { Button } from '../components/ui/Button';
+import { CategoryIcon } from '../components/ui/CategoryIcon';
 import { EmptyState } from '../components/ui/EmptyState';
+import { ErrorState } from '../components/ui/ErrorState';
 import { PageHeader } from '../components/ui/PageHeader';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { WishCardSkeleton } from '../components/ui/Skeleton';
@@ -71,7 +73,7 @@ export function CategoryPage() {
       <PageHeader
         eyebrow="Категория"
         backTo="/app/wishes"
-        title={`${category.emoji} ${category.name}`}
+        title={category.name}
         subtitle={
           category.description ||
           `${sharedInCategory.length} ${pluralize(sharedInCategory.length, ['общее желание', 'общих желания', 'общих желаний'])}${personalInCategory.length > 0 ? ` · ${personalInCategory.length} ${pluralize(personalInCategory.length, ['личное', 'личных', 'личных'])}` : ''}`
@@ -87,43 +89,60 @@ export function CategoryPage() {
             />
             <Button
               size="icon"
+              className="btn-brand ring-gradient"
               onClick={() => openCreateWish({ categoryId: category.id })}
               aria-label="Добавить желание в эту категорию"
-              leftIcon={<Plus className="size-5" strokeWidth={2.3} aria-hidden />}
+              leftIcon={<Plus className="size-5" strokeWidth={2.4} aria-hidden />}
             />
           </>
         }
       />
+
+      <section className="glass-soft ring-gradient relative mb-4 flex items-center gap-3.5 overflow-hidden rounded-[1.75rem] p-3.5">
+        <div
+          className="pointer-events-none absolute -left-10 -top-14 size-40 rounded-full bg-pink-500/[0.14] blur-3xl"
+          aria-hidden="true"
+        />
+        <CategoryIcon
+          emoji={category.emoji}
+          color={category.color}
+          size="lg"
+          className="relative"
+        />
+        <div className="relative min-w-0 flex-1">
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-pink-100/55">
+            В этой категории
+          </p>
+          <p className="mt-1 text-sm font-bold tracking-[-0.01em] text-white">
+            {sharedInCategory.length}{' '}
+            {pluralize(sharedInCategory.length, ['общее желание', 'общих желания', 'общих желаний'])}
+          </p>
+          <p className="mt-0.5 text-[11px] text-white/45">
+            {personalInCategory.length > 0
+              ? `и ${personalInCategory.length} ${pluralize(personalInCategory.length, ['личное', 'личных', 'личных'])} у тебя`
+              : 'Личных желаний здесь пока нет'}
+          </p>
+        </div>
+      </section>
 
       <SegmentedControl
         options={SCOPE_OPTIONS}
         value={scope}
         onChange={setScope}
         ariaLabel="Чьи желания в категории показать"
-        className="mb-3.5"
+        className="mb-4"
       />
 
       {wishesQuery.isLoading ? (
-        <div className="space-y-3">
+        <div className="space-y-3.5">
           <WishCardSkeleton />
           <WishCardSkeleton />
         </div>
       ) : wishesQuery.isError ? (
-        <div className="glass-soft rounded-[1.5rem] p-4 text-center">
-          <p className="text-sm font-semibold text-white">Не удалось загрузить желания</p>
-          <p className="mt-1 text-xs leading-relaxed text-white/50">
-            {getErrorMessage(wishesQuery.error)}
-          </p>
-          <Button
-            variant="secondary"
-            size="sm"
-            className="mt-3"
-            onClick={() => void wishesQuery.refetch()}
-            leftIcon={<RefreshCw className="size-4" aria-hidden />}
-          >
-            Повторить
-          </Button>
-        </div>
+        <ErrorState
+          description={getErrorMessage(wishesQuery.error)}
+          onRetry={() => void wishesQuery.refetch()}
+        />
       ) : current.length === 0 ? (
         scope === 'shared' ? (
           <EmptyState
@@ -160,7 +179,7 @@ export function CategoryPage() {
           />
         )
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-3.5">
           {current.map((wish) => (
             <WishCard key={wish.id} wish={wish} showVisibility={scope === 'personal'} />
           ))}

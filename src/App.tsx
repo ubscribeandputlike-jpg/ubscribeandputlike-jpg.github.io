@@ -63,11 +63,11 @@ function ProfileProblem({
 }) {
   return (
     <div className="flex min-h-dvh items-center justify-center px-4 py-10">
-      <div className="glass w-full max-w-md rounded-[1.85rem] p-6 text-center">
-        <span className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl border border-amber-300/20 bg-amber-500/12 text-amber-200">
+      <div className="glass ring-gradient w-full max-w-md rounded-[2rem] p-6 text-center">
+        <span className="mx-auto mb-4 flex size-14 items-center justify-center rounded-[1.25rem] border border-amber-300/20 bg-amber-500/12 text-amber-200">
           <AlertTriangle className="size-6" aria-hidden />
         </span>
-        <h1 className="text-lg font-bold text-white">Не удалось загрузить профиль</h1>
+        <h1 className="font-display text-[1.5rem] font-semibold text-white">Не удалось загрузить профиль</h1>
         <p className="mt-2 text-sm leading-relaxed text-white/55">{message}</p>
         <div className="mt-5 flex flex-col gap-2.5">
           <Button leftIcon={<RefreshCw className="size-4" aria-hidden />} onClick={onRetry}>

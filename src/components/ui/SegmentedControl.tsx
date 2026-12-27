@@ -31,7 +31,7 @@ export function SegmentedControl<T extends string>({
       role="radiogroup"
       aria-label={ariaLabel}
       className={cn(
-        'flex w-full items-center gap-1 rounded-2xl border border-white/8 bg-white/[0.045] p-1',
+        'surface-inset flex w-full items-center gap-1 rounded-[1.3rem] p-1',
         className,
       )}
     >
@@ -47,11 +47,13 @@ export function SegmentedControl<T extends string>({
             disabled={disabled}
             onClick={() => onChange(option.value)}
             className={cn(
-              'pressable flex flex-1 items-center justify-center gap-1.5 rounded-xl px-2.5 font-semibold transition-colors disabled:opacity-50',
-              size === 'sm' ? 'min-h-9 text-xs' : 'min-h-11 text-[13px]',
+              'pressable flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-[1rem] font-semibold transition-all duration-300 disabled:opacity-50',
+              size === 'sm'
+                ? 'min-h-9 px-2 text-[11.5px] min-[360px]:text-xs'
+                : 'min-h-11 px-2.5 text-[13px]',
               active
-                ? 'bg-gradient-to-r from-violet-500/90 to-pink-500/90 text-white shadow-[0_10px_24px_-12px_rgba(236,72,153,0.9)]'
-                : 'text-white/50 hover:bg-white/5 hover:text-white/80',
+                ? 'btn-brand border border-white/15 text-white'
+                : 'text-white/50 hover:bg-white/[0.05] hover:text-white/82',
             )}
           >
             {Icon ? <Icon className="size-4 shrink-0" aria-hidden /> : null}
