@@ -40,6 +40,10 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
+        with:
+          # Если Pages ещё не включены в настройках репозитория — включаем автоматически
+          # (Source: GitHub Actions). Если не получится, включите вручную: Settings → Pages.
+          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
