@@ -10,7 +10,6 @@ import { pluralize } from '../lib/utils';
 import { CategoryFormModal } from '../components/CategoryFormModal';
 import { WishCard } from '../components/WishCard';
 import { Button } from '../components/ui/Button';
-import { CategoryIcon } from '../components/ui/CategoryIcon';
 import { EmptyState } from '../components/ui/EmptyState';
 import { PageHeader } from '../components/ui/PageHeader';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
@@ -20,7 +19,7 @@ type Scope = 'shared' | 'personal';
 
 const SCOPE_OPTIONS: Array<{ value: Scope; label: string; icon: typeof Users }> = [
   { value: 'shared', label: 'Наши', icon: Users },
-  { value: 'personal', label: 'Только для тебя', icon: Lock },
+  { value: 'personal', label: 'Личные', icon: Lock },
 ];
 
 export function CategoryPage() {
@@ -66,17 +65,16 @@ export function CategoryPage() {
   }
 
   const current = scope === 'shared' ? sharedInCategory : personalInCategory;
-  const totalInCategory = sharedInCategory.length + personalInCategory.length;
 
   return (
     <div>
       <PageHeader
         eyebrow="Категория"
         backTo="/app/wishes"
-        title={category.name}
+        title={`${category.emoji} ${category.name}`}
         subtitle={
           category.description ||
-          `${totalInCategory} ${pluralize(totalInCategory, ['желание', 'желания', 'желаний'])} в этой категории`
+          `${sharedInCategory.length} ${pluralize(sharedInCategory.length, ['общее желание', 'общих желания', 'общих желаний'])}${personalInCategory.length > 0 ? ` · ${personalInCategory.length} ${pluralize(personalInCategory.length, ['личное', 'личных', 'личных'])}` : ''}`
         }
         actions={
           <>
@@ -97,48 +95,29 @@ export function CategoryPage() {
         }
       />
 
-      <div className="glass relative mb-4 flex items-center gap-3.5 overflow-hidden rounded-[1.6rem] p-4">
-        <CategoryIcon emoji={category.emoji} color={category.color} size="lg" />
-        <div className="min-w-0 flex-1">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-pink-200/55">
-            В этой категории
-          </p>
-          <p className="mt-1 text-sm font-bold text-white">
-            {sharedInCategory.length}{' '}
-            {pluralize(sharedInCategory.length, ['общее желание', 'общих желания', 'общих желаний'])}
-          </p>
-          <p className="mt-0.5 text-xs text-white/45">
-            {personalInCategory.length > 0
-              ? `и ${personalInCategory.length} ${pluralize(personalInCategory.length, ['личное', 'личных', 'личных'])} — только для тебя`
-              : 'Личных желаний здесь пока нет'}
-          </p>
-        </div>
-        <Sparkles className="absolute -right-2 -top-2 size-16 text-white/[0.05]" aria-hidden />
-      </div>
-
       <SegmentedControl
         options={SCOPE_OPTIONS}
         value={scope}
         onChange={setScope}
         ariaLabel="Чьи желания в категории показать"
-        className="mb-4"
+        className="mb-3.5"
       />
 
       {wishesQuery.isLoading ? (
-        <div className="space-y-3.5">
+        <div className="space-y-3">
           <WishCardSkeleton />
           <WishCardSkeleton />
         </div>
       ) : wishesQuery.isError ? (
-        <div className="glass-soft rounded-[1.75rem] p-5 text-center">
+        <div className="glass-soft rounded-[1.5rem] p-4 text-center">
           <p className="text-sm font-semibold text-white">Не удалось загрузить желания</p>
-          <p className="mt-1.5 text-xs leading-relaxed text-white/50">
+          <p className="mt-1 text-xs leading-relaxed text-white/50">
             {getErrorMessage(wishesQuery.error)}
           </p>
           <Button
             variant="secondary"
             size="sm"
-            className="mt-4"
+            className="mt-3"
             onClick={() => void wishesQuery.refetch()}
             leftIcon={<RefreshCw className="size-4" aria-hidden />}
           >
@@ -148,6 +127,7 @@ export function CategoryPage() {
       ) : current.length === 0 ? (
         scope === 'shared' ? (
           <EmptyState
+            compact
             icon={Sparkles}
             title="В этой категории пока пусто"
             description={`Добавьте первое общее желание в «${category.name}» — партнёр сразу его увидит.`}
@@ -163,6 +143,7 @@ export function CategoryPage() {
           />
         ) : (
           <EmptyState
+            compact
             icon={Lock}
             title="Личных желаний здесь нет"
             description="Личные желания видит только автор. Добавьте то, что пока хочется сохранить только для себя."
@@ -179,7 +160,7 @@ export function CategoryPage() {
           />
         )
       ) : (
-        <div className="space-y-3.5">
+        <div className="space-y-3">
           {current.map((wish) => (
             <WishCard key={wish.id} wish={wish} showVisibility={scope === 'personal'} />
           ))}

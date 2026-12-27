@@ -109,7 +109,7 @@ export function MyWishesPage() {
         title="Мои желания"
         subtitle={
           myWishes.length > 0
-            ? `${myWishes.length} ${pluralize(myWishes.length, ['желание', 'желания', 'желаний'])}: ${myPersonalWishes.length} ${pluralize(myPersonalWishes.length, ['личное', 'личных', 'личных'])} и ${sharedMineCount} ${pluralize(sharedMineCount, ['общее', 'общих', 'общих'])}`
+            ? `${myWishes.length} ${pluralize(myWishes.length, ['желание', 'желания', 'желаний'])} · ${myPersonalWishes.length} ${pluralize(myPersonalWishes.length, ['личное', 'личных', 'личных'])} · ${sharedMineCount} ${pluralize(sharedMineCount, ['общее', 'общих', 'общих'])}`
             : 'Личные и общие желания, которые создал(а) ты'
         }
         actions={
@@ -129,18 +129,10 @@ export function MyWishesPage() {
         onChange={(next) => {
           if (next === 'shared') navigate('/app/wishes');
         }}
-        className="mb-4"
+        className="mb-3.5"
       />
 
-      <div className="mb-4 flex items-start gap-3 rounded-2xl border border-white/8 bg-white/[0.04] px-4 py-3">
-        <Lock className="mt-0.5 size-4 shrink-0 text-pink-200/80" aria-hidden />
-        <p className="text-xs leading-relaxed text-white/50">
-          Личные желания видит только автор. Когда будешь готов(а) — нажми «Открыть партнёру»: желание
-          появится в общих, и партнёр сможет его комментировать.
-        </p>
-      </div>
-
-      <div className="glass-soft space-y-3 rounded-[1.6rem] p-3.5">
+      <div className="glass-soft space-y-2.5 rounded-[1.5rem] p-3">
         <div className="relative">
           <Search
             className="pointer-events-none absolute left-3.5 top-1/2 size-[18px] -translate-y-1/2 text-white/35"
@@ -174,24 +166,30 @@ export function MyWishesPage() {
           ariaLabel="Фильтр по видимости"
           size="sm"
         />
+        {myPersonalWishes.length > 0 ? (
+          <p className="flex items-start gap-2 px-1 text-[11px] leading-relaxed text-white/40">
+            <Lock className="mt-0.5 size-3.5 shrink-0 text-pink-200/70" aria-hidden />
+            Личные желания видит только автор. Кнопка «Открыть партнёру» сделает желание общим.
+          </p>
+        ) : null}
       </div>
 
-      <div className="mt-5">
+      <div className="mt-4">
         {wishesQuery.isLoading ? (
-          <div className="space-y-3.5">
+          <div className="space-y-3">
             <WishCardSkeleton />
             <WishCardSkeleton />
           </div>
         ) : wishesQuery.isError ? (
-          <div className="glass-soft rounded-[1.75rem] p-5 text-center">
+          <div className="glass-soft rounded-[1.5rem] p-4 text-center">
             <p className="text-sm font-semibold text-white">Не удалось загрузить желания</p>
-            <p className="mt-1.5 text-xs leading-relaxed text-white/50">
+            <p className="mt-1 text-xs leading-relaxed text-white/50">
               {getErrorMessage(wishesQuery.error)}
             </p>
             <Button
               variant="secondary"
               size="sm"
-              className="mt-4"
+              className="mt-3"
               onClick={() => void wishesQuery.refetch()}
               leftIcon={<RefreshCw className="size-4" aria-hidden />}
             >
@@ -200,6 +198,7 @@ export function MyWishesPage() {
           </div>
         ) : myWishes.length === 0 ? (
           <EmptyState
+            compact
             icon={Sparkles}
             title="У тебя пока нет желаний"
             description="Запиши то, чего хочется: маленькую радость, большое приключение или что-то, о чём пока знаешь только ты."
@@ -215,6 +214,7 @@ export function MyWishesPage() {
           />
         ) : filtered.length === 0 ? (
           <EmptyState
+            compact
             icon={SearchX}
             title="Ничего не нашлось"
             description="Среди твоих желаний нет подходящих под фильтр. Попробуй изменить запрос или сбросить фильтры."
@@ -231,7 +231,7 @@ export function MyWishesPage() {
                 Показано: {filtered.length} {pluralize(filtered.length, ['желание', 'желания', 'желаний'])}
               </p>
             ) : null}
-            <div className="space-y-3.5">
+            <div className="space-y-3">
               {filtered.map((wish) => (
                 <WishCard
                   key={wish.id}

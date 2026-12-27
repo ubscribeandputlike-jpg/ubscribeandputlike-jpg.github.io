@@ -93,7 +93,7 @@ function SettingsCard({
   tone?: 'default' | 'danger';
 }) {
   return (
-    <section className="glass rounded-[1.85rem] p-5">
+    <section className="glass rounded-[1.75rem] p-4">
       <div className="flex items-start gap-3">
         <span
           className={cn(
@@ -108,11 +108,11 @@ function SettingsCard({
         <div className="min-w-0 flex-1 pt-0.5">
           <h2 className="text-[15px] font-bold tracking-[-0.01em] text-white">{title}</h2>
           {description ? (
-            <p className="mt-1 text-xs leading-relaxed text-white/48">{description}</p>
+            <p className="mt-0.5 text-xs leading-relaxed text-white/50">{description}</p>
           ) : null}
         </div>
       </div>
-      <div className="mt-4">{children}</div>
+      <div className="mt-3.5">{children}</div>
     </section>
   );
 }
@@ -205,7 +205,7 @@ function ProfileSection({
     <SettingsCard
       icon={UserRound}
       title="Твой профиль"
-      description="Имя и аватар видны партнёру в желаниях, комментариях и уведомлениях."
+      description="Имя и аватар видит партнёр — в желаниях и комментариях."
     >
       <div className="flex items-center gap-4">
         <Avatar emoji={emoji} color={color} size="xl" />
@@ -297,7 +297,7 @@ function ProfileSection({
 
       <Button
         fullWidth
-        className="mt-5"
+        className="mt-4"
         loading={saving}
         disabled={!changed}
         onClick={() => void handleSave()}
@@ -534,7 +534,7 @@ function CategoriesSection({
     <SettingsCard
       icon={FolderHeart}
       title="Категории желаний"
-      description="Фантазии, романтика, приключения, подарки — переименовывайте, меняйте порядок, добавляйте свои."
+      description="Переименовывайте, меняйте порядок и добавляйте свои."
     >
       {categories.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-white/10 px-4 py-5 text-center text-xs leading-relaxed text-white/45">
@@ -743,7 +743,7 @@ function PreferencesSection({ profile }: { profile: Profile }) {
     <SettingsCard
       icon={SlidersHorizontal}
       title="Приватность и уведомления"
-      description="Что происходит с новыми желаниями и о чём присылать уведомления."
+      description="Какими по умолчанию будут новые желания и о чём уведомлять."
     >
       <div>
         <p className="mb-2 text-[13px] font-semibold text-white/80">
@@ -756,18 +756,18 @@ function PreferencesSection({ profile }: { profile: Profile }) {
           ariaLabel="Приватность новых желаний по умолчанию"
           disabled={visibilityPending !== null}
         />
-        <p className="mt-2 text-[11px] leading-relaxed text-white/42">
+        <p className="mt-2 text-[11px] leading-relaxed text-white/45">
           {profile.default_visibility === 'shared'
-            ? 'Новое желание увидит партнёр. В форме создания видимость можно поменять на «Личное».'
-            : 'Новое желание будет видно только тебе. В форме создания видимость можно поменять на «Общее».'}
+            ? 'Новое желание увидит партнёр. В форме создания видимость можно поменять.'
+            : 'Новое желание будет видно только тебе. В форме создания видимость можно поменять.'}
         </p>
       </div>
 
       <div className="divider my-4" />
 
-      <p className="mb-1 text-[13px] font-semibold text-white/80">Уведомления в приложении</p>
-      <p className="mb-3 text-[11px] leading-relaxed text-white/42">
-        Отображаются в колокольчике и всплывающими карточками, пока приложение открыто.
+      <p className="text-[13px] font-semibold text-white/80">Уведомления в приложении</p>
+      <p className="mb-2 text-[11px] leading-relaxed text-white/45">
+        Колокольчик и всплывающие карточки — пока приложение открыто.
       </p>
       <ul className="space-y-1">
         {NOTIFICATION_PREFERENCES.map((preference) => (
@@ -831,10 +831,9 @@ function PreferencesSection({ profile }: { profile: Profile }) {
             ) : null}
           </div>
         </div>
-        <p className="mt-3 border-t border-white/6 pt-2.5 text-[11px] leading-relaxed text-white/35">
-          Фоновая отправка (web-push) не подключена: уведомления приходят, только когда приложение
-          открыто. На iPhone в Safari системные уведомления не поддерживаются — их можно включить
-          после установки приложения на экран «Домой».
+        <p className="mt-3 border-t border-white/6 pt-2.5 text-[11px] leading-relaxed text-white/38">
+          Уведомления приходят, только пока приложение открыто (web-push не подключён). На iPhone они
+          работают после установки на экран «Домой».
         </p>
       </div>
     </SettingsCard>
@@ -885,7 +884,7 @@ function InstallSection() {
     <SettingsCard
       icon={Smartphone}
       title="Установить на телефон"
-      description="US TWO — PWA-приложение: его можно добавить на экран «Домой» и открывать без адресной строки."
+      description="Добавьте US TWO на экран «Домой» — оно откроется как отдельное приложение."
     >
       {installed ? (
         <div className="flex items-start gap-3 rounded-2xl border border-emerald-300/15 bg-emerald-500/8 px-4 py-3.5">
@@ -957,9 +956,9 @@ function InstallSection() {
         </>
       )}
 
-      <p className="mt-3 border-t border-white/6 pt-3 text-[11px] leading-relaxed text-white/35">
-        Офлайн работает только оболочка приложения — интерфейс, шрифты и иконки. Желания, фото и
-        комментарии хранятся в Supabase и требуют интернета: офлайн-синхронизация не реализована.
+      <p className="mt-3 border-t border-white/6 pt-3 text-[11px] leading-relaxed text-white/38">
+        Офлайн работает только оболочка приложения. Желания, фото и комментарии требуют интернета —
+        офлайн-синхронизация не реализована.
       </p>
     </SettingsCard>
   );
@@ -1203,10 +1202,10 @@ function DangerZone({ couple, userId }: { couple: Couple; userId: string }) {
       description="Крайняя мера: действие нельзя отменить."
       tone="danger"
     >
-      <p className="text-xs leading-relaxed text-white/50">
-        Все ваши желания в этой паре — и личные, и общие — будут удалены вместе с фотографиями,
-        комментариями и реакциями. Если вы создатель(ница) пары, права перейдут партнёру. Если вы
-        уходите последним(ей), пара будет удалена полностью. Желания партнёра останутся у него.
+      <p className="text-xs leading-relaxed text-white/52">
+        Все ваши желания в этой паре — личные и общие — удалятся вместе с фото, комментариями и
+        реакциями. Права создателя перейдут партнёру; если уходите последним(ей) — пара удалится.
+        Желания партнёра останутся у него.
       </p>
       <Button
         variant="danger"
@@ -1259,7 +1258,7 @@ export function SettingsPage() {
         subtitle="Профиль, пара, категории, приватность и установка приложения"
       />
 
-      <div className="space-y-4">
+      <div className="space-y-3.5">
         <ProfileSection
           profile={profile}
           onSaved={(updated) => {
@@ -1280,10 +1279,6 @@ export function SettingsPage() {
 
         <DangerZone couple={couple} userId={user.id} />
       </div>
-
-      <p className="mt-6 text-center text-[11px] leading-relaxed text-white/28">
-        US TWO · приватное пространство желаний для двоих
-      </p>
     </div>
   );
 }

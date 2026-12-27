@@ -52,37 +52,30 @@ export function CompletedPage() {
       <PageHeader
         eyebrow="Копилка сбывшегося"
         title="Исполнено"
-        subtitle="Мечты, которые уже стали воспоминаниями"
+        subtitle="Мечты, которые уже стали воспоминаниями. Отметьте желание статусом «Исполнено» — оно появится здесь."
       />
 
-      <section className="relative mb-5 overflow-hidden rounded-[1.85rem] border border-emerald-300/15 bg-gradient-to-br from-emerald-500/20 via-[#0d1418]/80 to-violet-600/20 p-5 shadow-[0_28px_70px_-40px_rgba(16,185,129,0.6)] backdrop-blur-xl">
+      <section className="relative mb-4 overflow-hidden rounded-[1.75rem] border border-emerald-300/15 bg-gradient-to-br from-emerald-500/20 via-[#0d1418]/80 to-violet-600/20 p-4 shadow-[0_24px_60px_-40px_rgba(16,185,129,0.6)] backdrop-blur-xl">
         <div
-          className="pointer-events-none absolute -right-10 -top-12 size-40 rounded-full bg-emerald-400/20 blur-3xl"
+          className="pointer-events-none absolute -right-10 -top-12 size-36 rounded-full bg-emerald-400/20 blur-3xl"
           aria-hidden="true"
         />
-        <div
-          className="pointer-events-none absolute -bottom-14 -left-8 size-36 rounded-full bg-violet-500/25 blur-3xl"
-          aria-hidden="true"
-        />
-        <div className="relative flex items-start justify-between gap-4">
+        <div className="relative flex items-center justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-emerald-100/65">
-              Ваша коллекция
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-100/65">
+              Копилка сбывшегося
             </p>
-            <div className="mt-2 flex items-end gap-2.5">
-              <span className="font-display text-[3.4rem] font-semibold italic leading-none text-gradient">
+            <div className="mt-1.5 flex items-end gap-2.5">
+              <span className="font-display text-[2.9rem] font-semibold italic leading-none text-gradient">
                 {sharedDone.length}
               </span>
-              <p className="max-w-[12rem] pb-1.5 text-[13px] font-medium leading-snug text-white/60">
+              <p className="max-w-[13rem] pb-1 text-[13px] font-medium leading-snug text-white/62">
                 {pluralize(sharedDone.length, ['мечта уже сбылась', 'мечты уже сбылись', 'мечт уже сбылось'])}
               </p>
             </div>
-            <p className="mt-2.5 max-w-[17rem] text-xs leading-relaxed text-white/45">
-              Отмечайте исполненное статусом «Исполнено» — здесь сохранится дата, когда это случилось.
-            </p>
           </div>
-          <span className="flex size-14 shrink-0 items-center justify-center rounded-[1.25rem] border border-white/20 bg-gradient-to-br from-emerald-400/80 to-teal-500/80 text-white shadow-[0_18px_40px_-16px_rgba(16,185,129,0.9)]">
-            <CheckCircle2 className="size-7" strokeWidth={2} aria-hidden />
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-[1.1rem] border border-white/20 bg-gradient-to-br from-emerald-400/80 to-teal-500/80 text-white shadow-[0_16px_34px_-16px_rgba(16,185,129,0.9)]">
+            <CheckCircle2 className="size-6" strokeWidth={2} aria-hidden />
           </span>
         </div>
       </section>
@@ -92,24 +85,24 @@ export function CompletedPage() {
         value={scope}
         onChange={setScope}
         ariaLabel="Чьи исполненные желания показать"
-        className="mb-4"
+        className="mb-3.5"
       />
 
       {wishesQuery.isLoading ? (
-        <div className="space-y-3.5">
+        <div className="space-y-3">
           <WishCardSkeleton />
           <WishCardSkeleton />
         </div>
       ) : wishesQuery.isError ? (
-        <div className="glass-soft rounded-[1.75rem] p-5 text-center">
+        <div className="glass-soft rounded-[1.5rem] p-4 text-center">
           <p className="text-sm font-semibold text-white">Не удалось загрузить желания</p>
-          <p className="mt-1.5 text-xs leading-relaxed text-white/50">
+          <p className="mt-1 text-xs leading-relaxed text-white/50">
             {getErrorMessage(wishesQuery.error)}
           </p>
           <Button
             variant="secondary"
             size="sm"
-            className="mt-4"
+            className="mt-3"
             onClick={() => void wishesQuery.refetch()}
             leftIcon={<RefreshCw className="size-4" aria-hidden />}
           >
@@ -118,6 +111,7 @@ export function CompletedPage() {
         </div>
       ) : current.length === 0 ? (
         <EmptyState
+          compact
           icon={CheckCircle2}
           title={
             scope === 'shared'
@@ -136,7 +130,7 @@ export function CompletedPage() {
           }
         />
       ) : (
-        <div className="space-y-3.5">
+        <div className="space-y-3">
           {current.map((wish) => (
             <WishCard
               key={wish.id}

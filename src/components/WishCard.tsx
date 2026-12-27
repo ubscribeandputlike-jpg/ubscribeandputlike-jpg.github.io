@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, MessageCircle } from 'lucide-react';
 import type { Wish } from '../types';
-import { PRIORITY_META } from '../lib/constants';
 import { formatShortDate } from '../lib/format';
 import { cn } from '../lib/utils';
 import { Avatar } from './ui/Avatar';
@@ -43,7 +42,7 @@ export function WishCard({
         aria-label={`Открыть желание «${wish.title}»`}
       >
         {cover ? (
-          <div className="relative h-44 overflow-hidden bg-white/[0.04]">
+          <div className="relative h-40 overflow-hidden bg-white/[0.04]">
             <img
               src={cover.url ?? ''}
               alt=""
@@ -80,14 +79,8 @@ export function WishCard({
                 {showVisibility && !cover ? (
                   <VisibilityBadge visibility={wish.visibility} compact />
                 ) : null}
-                {wish.priority === 'high' ? (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-rose-200/80">
-                    <span className={cn('size-1.5 rounded-full', PRIORITY_META.high.bar)} aria-hidden="true" />
-                    Очень хочется
-                  </span>
-                ) : null}
               </div>
-              <h3 className="line-clamp-2 text-[17px] font-bold leading-snug tracking-[-0.015em] text-white">
+              <h3 className="line-clamp-2 text-base font-bold leading-snug tracking-[-0.015em] text-white">
                 {wish.title}
               </h3>
             </div>
@@ -100,7 +93,7 @@ export function WishCard({
           {wish.description ? (
             <p
               className={cn(
-                'mt-2.5 text-[13px] leading-relaxed text-white/52',
+                'mt-2 text-[13px] leading-relaxed text-white/55',
                 compact ? 'line-clamp-1' : 'line-clamp-2',
               )}
             >
@@ -108,7 +101,7 @@ export function WishCard({
             </p>
           ) : null}
 
-          <div className="mt-3.5 flex items-center justify-between gap-2">
+          <div className="mt-3 flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
               <Avatar
                 emoji={wish.author?.avatar_emoji}

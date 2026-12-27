@@ -26,7 +26,7 @@ export function PageHeader({
   className,
 }: PageHeaderProps) {
   return (
-    <header className={cn('mb-5 flex items-start justify-between gap-3', className)}>
+    <header className={cn('mb-4 flex items-start justify-between gap-3', className)}>
       <div className="flex min-w-0 items-start gap-1.5">
         {backTo ? (
           <Link to={backTo} className={BACK_BUTTON_CLASS} aria-label="Назад">
@@ -38,20 +38,16 @@ export function PageHeader({
           </button>
         ) : null}
         <div className={cn('min-w-0', !backTo && !onBack && '-ml-1')}>
-          {eyebrow ? (
-            <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.22em] text-pink-200/60">
-              {eyebrow}
-            </p>
-          ) : null}
-          <h1 className="truncate font-display text-[1.8rem] font-semibold leading-[1.12] tracking-[-0.02em] text-white">
+          {eyebrow ? <p className="eyebrow mb-1">{eyebrow}</p> : null}
+          <h1 className="truncate font-display text-[1.65rem] font-semibold leading-[1.14] tracking-[-0.02em] text-white">
             {title}
           </h1>
           {subtitle ? (
-            <p className="mt-1.5 text-[13px] leading-relaxed text-white/50">{subtitle}</p>
+            <p className="mt-1 text-[13px] leading-relaxed text-white/55">{subtitle}</p>
           ) : null}
         </div>
       </div>
-      {actions ? <div className="flex shrink-0 items-center gap-1.5 pt-1">{actions}</div> : null}
+      {actions ? <div className="flex shrink-0 items-center gap-1.5 pt-0.5">{actions}</div> : null}
     </header>
   );
 }

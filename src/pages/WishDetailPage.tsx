@@ -336,7 +336,7 @@ export function WishDetailPage() {
           <PriorityBadge priority={wish.priority} />
         </div>
 
-        <h2 className="mt-3 break-words font-display text-[1.9rem] font-semibold leading-[1.15] tracking-[-0.02em] text-white">
+        <h2 className="mt-2.5 break-words font-display text-[1.75rem] font-semibold leading-[1.16] tracking-[-0.02em] text-white">
           {wish.title}
         </h2>
 
@@ -389,7 +389,7 @@ export function WishDetailPage() {
         </div>
       ) : null}
 
-      <div className="mt-4 space-y-4">
+      <div className="mt-4 space-y-3.5">
         {wish.description ? (
           <section className="glass rounded-[1.75rem] p-4">
             <h3 className="text-sm font-bold text-white">Описание</h3>
@@ -442,12 +442,7 @@ export function WishDetailPage() {
           </div>
           <p className="mt-3 text-xs leading-relaxed text-white/45">
             {statusHint}
-            {isAuthor && wish.visibility === 'personal'
-              ? ' Это личное желание: статус виден только вам.'
-              : ''}
-            {!isAuthor && wish.visibility === 'shared'
-              ? ` Вы можете менять статус общего желания — ${partnerName} увидит новое значение.`
-              : ''}
+            {!isAuthor && wish.visibility === 'shared' ? ' Статус общего желания могут менять оба.' : ''}
           </p>
           {wish.status === 'done' && wish.completed_at ? (
             <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-300/20 bg-emerald-500/12 px-3 py-1 text-[11px] font-semibold text-emerald-100">
@@ -532,10 +527,6 @@ export function WishDetailPage() {
               </button>
             ))}
           </div>
-          <p className="mt-3 text-xs leading-relaxed text-white/40">
-            Нажмите на эмодзи, чтобы поставить или убрать свою реакцию.
-            {wish.visibility === 'shared' ? ' Партнёр увидит её сразу.' : ''}
-          </p>
         </section>
 
         {/* Комментарии */}
@@ -549,10 +540,10 @@ export function WishDetailPage() {
           </h3>
 
           {wish.comments.length === 0 ? (
-            <p className="mt-3 rounded-2xl border border-dashed border-white/10 px-4 py-5 text-center text-xs leading-relaxed text-white/40">
+            <p className="mt-3 rounded-2xl border border-dashed border-white/10 px-4 py-4 text-center text-xs leading-relaxed text-white/45">
               {wish.visibility === 'shared'
-                ? 'Комментариев пока нет. Напишите первым(ой) — партнёр получит уведомление.'
-                : 'Здесь можно оставить заметку к личному желанию — её видите только вы.'}
+                ? 'Комментариев пока нет — напишите первым(ой), партнёр получит уведомление.'
+                : 'Здесь можно оставить заметку — её видите только вы.'}
             </p>
           ) : (
             <ul className="mt-3 space-y-2.5">
@@ -649,11 +640,6 @@ export function WishDetailPage() {
           </form>
         </section>
       </div>
-
-      <p className="mt-5 text-center text-[11px] leading-relaxed text-white/30">
-        Создано {formatDateTime(wish.created_at)}
-        {wish.completed_at ? ` · Исполнено ${formatDate(wish.completed_at)}` : ''}
-      </p>
 
       {editOpen && couple ? (
         <WishFormModal

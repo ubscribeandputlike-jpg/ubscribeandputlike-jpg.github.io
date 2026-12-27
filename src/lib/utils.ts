@@ -20,7 +20,12 @@ export function normalizeUrl(raw: string): string {
   const trimmed = raw.trim();
   if (!trimmed) return '';
 
-  const withScheme = /^[a-z][a-z0-9+.-]*:/i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  // «example.com:8080/x» — это хост с портом, а не схема; «javascript:...» и «mailto:...» — схемы.
+  const schemeMatch = /^([a-z][a-z0-9+.-]*):/i.exec(trimmed);
+  const looksLikeScheme =
+    Boolean(schemeMatch) &&
+    (!schemeMatch![1].includes('.') || trimmed.slice(schemeMatch![0].length).startsWith('//'));
+  const withScheme = looksLikeScheme ? trimmed : `https://${trimmed}`;
 
   let parsed: URL;
   try {

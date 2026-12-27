@@ -5,7 +5,8 @@ export function normalizeInviteCode(raw: string): string {
 }
 
 export function isValidInviteCode(code: string): boolean {
-  return /^[A-Z2-9]{8}$/.test(code);
+  // Алфавит кода без похожих символов I, O, 0 и 1.
+  return /^[A-HJ-NP-Z2-9]{8}$/.test(code);
 }
 
 export function getPendingInvite(): string | null {

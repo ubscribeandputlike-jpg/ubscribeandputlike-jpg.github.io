@@ -8,15 +8,12 @@ import {
   RefreshCw,
   Search,
   SearchX,
+  SlidersHorizontal,
   Users,
   X,
 } from 'lucide-react';
 import type { WishPriority, WishStatus } from '../types';
-import {
-  PRIORITY_OPTIONS,
-  STATUS_OPTIONS,
-  STATUS_META,
-} from '../lib/constants';
+import { PRIORITY_OPTIONS, STATUS_OPTIONS, STATUS_META } from '../lib/constants';
 import { getErrorMessage } from '../lib/errors';
 import { cn, pluralize } from '../lib/utils';
 import { useAppData, useAppShell } from '../hooks/useAppData';
@@ -45,8 +42,10 @@ export function WishesPage() {
   const [status, setStatus] = useState<StatusFilter>('all');
   const [categoryId, setCategoryId] = useState('');
   const [priority, setPriority] = useState<PriorityFilter>('all');
+  const [showAdvanced, setShowAdvanced] = useState(false);
 
-  const filtersActive = search.trim() !== '' || status !== 'all' || categoryId !== '' || priority !== 'all';
+  const advancedCount = (categoryId !== '' ? 1 : 0) + (priority !== 'all' ? 1 : 0);
+  const filtersActive = search.trim() !== '' || status !== 'all' || advancedCount > 0;
 
   const filtered = useMemo(() => {
     const needle = search.trim().toLowerCase();
@@ -76,10 +75,6 @@ export function WishesPage() {
     setPriority('all');
   };
 
-  const createWithFilters = () => {
-    openCreateWish({ categoryId: categoryId || null });
-  };
-
   return (
     <div>
       <PageHeader
@@ -87,13 +82,13 @@ export function WishesPage() {
         title="Наши желания"
         subtitle={
           sharedWishes.length > 0
-            ? `${sharedWishes.length} ${pluralize(sharedWishes.length, ['общее желание', 'общих желания', 'общих желаний'])} — видите только вы двое`
+            ? `${sharedWishes.length} ${pluralize(sharedWishes.length, ['общее желание', 'общих желания', 'общих желаний'])} · видите только вы двое`
             : 'Общие мечты, которые вы копите вдвоём'
         }
         actions={
           <Button
             size="icon"
-            onClick={createWithFilters}
+            onClick={() => openCreateWish({ categoryId: categoryId || null })}
             aria-label="Добавить желание"
             leftIcon={<Plus className="size-5" strokeWidth={2.3} aria-hidden />}
           />
@@ -107,38 +102,123 @@ export function WishesPage() {
         onChange={(next) => {
           if (next === 'mine') navigate('/app/mine');
         }}
-        className="mb-4"
+        className="mb-3.5"
       />
 
-      <div className="glass-soft space-y-3 rounded-[1.6rem] p-3.5">
-        <div className="relative">
-          <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 size-[18px] -translate-y-1/2 text-white/35"
-            aria-hidden
-          />
-          <input
-            type="search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Поиск по названию, описанию, категории…"
-            aria-label="Поиск по общим желаниям"
-            className="glass-input min-h-12 pl-11 pr-11 text-base sm:text-sm"
-            autoComplete="off"
-            enterKeyHint="search"
-          />
-          {search ? (
-            <button
-              type="button"
-              onClick={() => setSearch('')}
-              aria-label="Очистить поиск"
-              className="pressable absolute right-1.5 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-xl text-white/45 transition hover:bg-white/8 hover:text-white"
-            >
-              <X className="size-4" aria-hidden />
-            </button>
-          ) : null}
+      <div className="glass-soft space-y-2.5 rounded-[1.5rem] p-3">
+        <div className="flex items-center gap-2">
+          <div className="relative min-w-0 flex-1">
+            <Search
+              className="pointer-events-none absolute left-3.5 top-1/2 size-[18px] -translate-y-1/2 text-white/35"
+              aria-hidden
+            />
+            <input
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Поиск по желаниям…"
+              aria-label="Поиск по общим желаниям"
+              className="glass-input min-h-12 pl-11 pr-10 text-base sm:text-sm"
+              autoComplete="off"
+              enterKeyHint="search"
+            />
+            {search ? (
+              <button
+                type="button"
+                onClick={() => setSearch('')}
+                aria-label="Очистить поиск"
+                className="pressable absolute right-1.5 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-xl text-white/45 transition hover:bg-white/8 hover:text-white"
+              >
+                <X className="size-4" aria-hidden />
+              </button>
+            ) : null}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowAdvanced((value) => !value)}
+            aria-expanded={showAdvanced}
+            aria-label="Категория и приоритет"
+            className={cn(
+              'pressable relative flex size-12 shrink-0 items-center justify-center rounded-2xl border transition',
+              advancedCount > 0 || showAdvanced
+                ? 'border-pink-300/35 bg-gradient-to-br from-violet-500/35 to-pink-500/30 text-white'
+                : 'border-white/10 bg-white/[0.045] text-white/60 hover:bg-white/10 hover:text-white',
+            )}
+          >
+            <SlidersHorizontal className="size-[18px]" aria-hidden />
+            {advancedCount > 0 ? (
+              <span className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-gradient-to-br from-rose-400 to-pink-600 text-[10px] font-bold text-white">
+                {advancedCount}
+              </span>
+            ) : null}
+          </button>
         </div>
 
-        <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-0.5" role="group" aria-label="Фильтр по статусу">
+        {showAdvanced ? (
+          <div className="grid grid-cols-2 gap-2.5 pt-0.5">
+            <div>
+              <label
+                htmlFor="wishes-category-filter"
+                className="mb-1.5 block text-[11px] font-semibold text-white/45"
+              >
+                Категория
+              </label>
+              <div className="relative">
+                <select
+                  id="wishes-category-filter"
+                  value={categoryId}
+                  onChange={(event) => setCategoryId(event.target.value)}
+                  className="glass-input min-h-11 appearance-none pl-3.5 pr-9 text-[13px] font-medium"
+                >
+                  <option value="">Все категории</option>
+                  {categories.map((category) => (
+                    <option key={category.id} value={category.id}>
+                      {category.emoji} {category.name}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown
+                  className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-white/40"
+                  aria-hidden
+                />
+              </div>
+            </div>
+            <div>
+              <label
+                htmlFor="wishes-priority-filter"
+                className="mb-1.5 block text-[11px] font-semibold text-white/45"
+              >
+                Приоритет
+              </label>
+              <div className="relative">
+                <select
+                  id="wishes-priority-filter"
+                  value={priority}
+                  onChange={(event) => setPriority(event.target.value as PriorityFilter)}
+                  className="glass-input min-h-11 appearance-none pl-3.5 pr-9 text-[13px] font-medium"
+                >
+                  <option value="all">Любой</option>
+                  {PRIORITY_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown
+                  className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-white/40"
+                  aria-hidden
+                />
+              </div>
+            </div>
+          </div>
+        ) : null}
+
+        <div
+          className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-0.5"
+          role="group"
+          aria-label="Фильтр по статусу"
+        >
           {[{ value: 'all' as const, label: 'Все' }, ...STATUS_OPTIONS].map((option) => {
             const active = status === option.value;
             return (
@@ -151,7 +231,7 @@ export function WishesPage() {
                   'pressable inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition',
                   active
                     ? 'border-white/20 bg-gradient-to-r from-violet-500/90 to-pink-500/90 text-white shadow-[0_10px_24px_-12px_rgba(236,72,153,0.9)]'
-                    : 'border-white/8 bg-white/[0.045] text-white/55 hover:bg-white/8 hover:text-white/80',
+                    : 'border-white/8 bg-white/[0.04] text-white/55 hover:bg-white/8 hover:text-white/80',
                 )}
               >
                 {option.value !== 'all' ? (
@@ -166,97 +246,41 @@ export function WishesPage() {
           })}
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5">
-          <div>
-            <label
-              htmlFor="wishes-category-filter"
-              className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-white/40"
-            >
-              Категория
-            </label>
-            <div className="relative">
-              <select
-                id="wishes-category-filter"
-                value={categoryId}
-                onChange={(event) => setCategoryId(event.target.value)}
-                className="glass-input min-h-11 appearance-none pl-3.5 pr-9 text-[13px] font-medium"
-              >
-                <option value="">Все категории</option>
-                {categories.map((category) => (
-                  <option key={category.id} value={category.id}>
-                    {category.emoji} {category.name}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-white/40"
-                aria-hidden
-              />
-            </div>
-          </div>
-          <div>
-            <label
-              htmlFor="wishes-priority-filter"
-              className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-white/40"
-            >
-              Приоритет
-            </label>
-            <div className="relative">
-              <select
-                id="wishes-priority-filter"
-                value={priority}
-                onChange={(event) => setPriority(event.target.value as PriorityFilter)}
-                className="glass-input min-h-11 appearance-none pl-3.5 pr-9 text-[13px] font-medium"
-              >
-                <option value="all">Любой</option>
-                {PRIORITY_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-white/40"
-                aria-hidden
-              />
-            </div>
-          </div>
-        </div>
-
         {filtersActive ? (
-          <div className="flex items-center justify-between gap-2 pt-0.5">
+          <div className="flex items-center justify-between gap-2 px-1">
             <span className="text-xs text-white/45">
-              Найдено: {filtered.length} {pluralize(filtered.length, ['желание', 'желания', 'желаний'])}
+              Найдено: {filtered.length}{' '}
+              {pluralize(filtered.length, ['желание', 'желания', 'желаний'])}
             </span>
             <button
               type="button"
               onClick={resetFilters}
-              className="pressable inline-flex min-h-9 items-center gap-1.5 rounded-xl px-2.5 text-xs font-semibold text-pink-200/85 transition hover:bg-white/8 hover:text-pink-100"
+              className="pressable inline-flex min-h-8 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-pink-200/85 transition hover:bg-white/8 hover:text-pink-100"
             >
               <X className="size-3.5" aria-hidden />
-              Сбросить фильтры
+              Сбросить
             </button>
           </div>
         ) : null}
       </div>
 
-      <div className="mt-5">
+      <div className="mt-4">
         {wishesQuery.isLoading ? (
-          <div className="space-y-3.5">
+          <div className="space-y-3">
             <WishCardSkeleton />
             <WishCardSkeleton />
             <WishCardSkeleton />
           </div>
         ) : wishesQuery.isError ? (
-          <div className="glass-soft rounded-[1.75rem] p-5 text-center">
+          <div className="glass-soft rounded-[1.5rem] p-4 text-center">
             <p className="text-sm font-semibold text-white">Не удалось загрузить желания</p>
-            <p className="mt-1.5 text-xs leading-relaxed text-white/50">
+            <p className="mt-1 text-xs leading-relaxed text-white/50">
               {getErrorMessage(wishesQuery.error)}
             </p>
             <Button
               variant="secondary"
               size="sm"
-              className="mt-4"
+              className="mt-3"
               onClick={() => void wishesQuery.refetch()}
               leftIcon={<RefreshCw className="size-4" aria-hidden />}
             >
@@ -265,9 +289,10 @@ export function WishesPage() {
           </div>
         ) : sharedWishes.length === 0 ? (
           <EmptyState
+            compact
             icon={HeartHandshake}
             title="Общих желаний пока нет"
-            description="Создайте желание с видимостью «Общее» — его увидит партнёр, сможет прокомментировать, поставить реакцию и вместе с вами менять статус."
+            description="Создайте желание с видимостью «Общее» — партнёр увидит его, сможет прокомментировать и вместе с вами менять статус."
             action={
               <Button
                 fullWidth
@@ -280,9 +305,10 @@ export function WishesPage() {
           />
         ) : filtered.length === 0 ? (
           <EmptyState
+            compact
             icon={SearchX}
             title="Ничего не нашлось"
-            description="Попробуйте изменить запрос или сбросить фильтры — возможно, это желание в другой категории или с другим статусом."
+            description="Попробуйте изменить запрос или сбросить фильтры."
             action={
               <Button variant="secondary" fullWidth onClick={resetFilters}>
                 Сбросить фильтры
@@ -290,7 +316,7 @@ export function WishesPage() {
             }
           />
         ) : (
-          <div className="space-y-3.5">
+          <div className="space-y-3">
             {filtered.map((wish) => (
               <WishCard key={wish.id} wish={wish} />
             ))}

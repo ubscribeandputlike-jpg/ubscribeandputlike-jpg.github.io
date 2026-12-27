@@ -328,6 +328,38 @@
     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.11), transparent);
   }
 
+  /* Единая типографика: надзаголовки, заголовки секций, подсказки */
+  .eyebrow {
+    font-size: 10.5px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(251, 207, 232, 0.62);
+  }
+
+  .section-title {
+    font-size: 15px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 13px;
+    line-height: 1.3;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .hint {
+    font-size: 12px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.46);
+  }
+
   .pressable {
     transition:
       transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
